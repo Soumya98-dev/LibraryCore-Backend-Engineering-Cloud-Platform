@@ -1,230 +1,203 @@
 # LibraryCore: Backend Engineering & Cloud Platform
 
-**Target completion:** December 15, 2026
+**Target completion:** January 10, 2027\
+**Release:** LibraryCore v1\
+**Application start date:** January 15, 2027\
+**Primary objective:** Build and deploy a secure, tested,
+PostgreSQL-backed multi-user backend that demonstrates practical backend
+and cloud engineering.
 
-**Purpose:** Portfolio project for backend engineering and cloud engineering job applications.
+**Resume project title:** LibraryCore --- Multi-User Library Management
+Backend
 
-**Resume project title:** LibraryCore — Multi-User Library Management Backend
+> **Schedule note:** This is a compressed release plan running from
+> December 9, 2026 to January 10, 2027. The deadline is for a credible
+> v1 release, not for implementing every advanced feature originally
+> considered. Features explicitly marked post-v1 must not enter the
+> critical path.
 
-**Application start date:** January 15, 2027
+------------------------------------------------------------------------
 
 ## Table of Contents
 
-- [1. Project Objective](#1-project-objective)
+1.  [Project Objective](#1-project-objective)
+2.  [Technology Stack and Scope](#2-technology-stack-and-scope)
+3.  [Database Design](#3-database-design)
+4.  [V1 Functional and Engineering
+    Requirements](#4-v1-functional-and-engineering-requirements)
+5.  [Docker and Local Development](#5-docker-and-local-development)
+6.  [CI/CD](#6-cicd)
+7.  [Azure Deployment](#7-azure-deployment)
+8.  [Testing and Performance](#8-testing-and-performance)
+9.  [Engineering Decisions to
+    Demonstrate](#9-engineering-decisions-to-demonstrate)
+10. [V1 Definition of Done](#10-v1-definition-of-done)
+11. [Post-V1 Backlog](#11-post-v1-backlog)
+12. [Codex Working Agreement](#12-codex-working-agreement)
+13. [Portfolio and Interview Goals](#13-portfolio-and-interview-goals)
+14. [Implementation Order](#14-implementation-order)
+15. [Current Progress and Next Task](#15-current-progress-and-next-task)
+16. [Timeline: December 9 -- January
+    10](#16-timeline-december-9--january-10)
+17. [Release and Application
+    Readiness](#17-release-and-application-readiness)
+18. [Project Execution Rules](#18-project-execution-rules)
 
-- [2. Technology Stack](#2-technology-stack)
-
-  - [2.1 Backend](#21-backend)
-
-  - [2.2 Database](#22-database)
-
-  - [2.3 Caching and Background Processing](#23-caching-and-background-processing)
-
-  - [2.4 Authentication and Security](#24-authentication-and-security)
-
-  - [2.5 DevOps and Infrastructure](#25-devops-and-infrastructure)
-
-  - [2.6 Azure Services](#26-azure-services)
-
-  - [2.7 Testing and Performance](#27-testing-and-performance)
-
-- [3. Database Design](#3-database-design)
-
-  - [3.1 Users](#31-users)
-
-  - [3.2 Authors](#32-authors)
-
-  - [3.3 Books](#33-books)
-
-  - [3.4 Idempotency Records](#34-idempotency-records)
-
-  - [3.5 Refresh Tokens](#35-refresh-tokens)
-
-  - [3.6 Database Design Principles](#36-database-design-principles)
-
-  - [3.7 Optional Future Tables](#37-optional-future-tables)
-
-- [4. Functional and Engineering Requirements](#4-functional-and-engineering-requirements)
-
-  - [4.1 Core Backend and Database Engineering](#41-core-backend-and-database-engineering)
-
-  - [4.2 Authentication and Authorization](#42-authentication-and-authorization)
-
-  - [4.3 API Reliability and Data Consistency](#43-api-reliability-and-data-consistency)
-
-  - [4.4 Redis and Distributed Processing](#44-redis-and-distributed-processing)
-
-    - [4.4.1 Caching](#441-caching)
-
-    - [4.4.2 Rate Limiting](#442-rate-limiting)
-
-    - [4.4.3 Background Jobs](#443-background-jobs)
-
-  - [4.5 Testing and Quality Assurance](#45-testing-and-quality-assurance)
-
-  - [4.6 Docker and CI/CD](#46-docker-and-cicd)
-
-- [5. Azure Cloud Deployment](#5-azure-cloud-deployment)
-
-- [6. Performance and Load Testing](#6-performance-and-load-testing)
-
-- [7. Engineering Challenges to Demonstrate](#7-engineering-challenges-to-demonstrate)
-
-- [8. Final Deployment Architecture](#8-final-deployment-architecture)
-
-- [9. Documentation Requirements](#9-documentation-requirements)
-
-- [10. Definition of Done](#10-definition-of-done)
-
-- [11. Project Execution Guidelines](#11-project-execution-guidelines)
-
-- [12. Certification Goal](#12-certification-goal)
-
-- [13. Portfolio Goals](#13-portfolio-goals)
-
-- [14. Project Scope and Final Objective](#14-project-scope-and-final-objective)
-
-- [15. Implementation Order](#15-implementation-order)
-
-- [16. Current Progress and Immediate Next Task](#16-current-progress-and-immediate-next-task)
-
-- [17. Timeline and Career Milestone](#17-timeline-and-career-milestone)
-
-> **Reference convention:** Use section numbers when discussing requirements (for example, “see §4.4.1 for caching” or “§5.4 for the deployment pipeline”).
+------------------------------------------------------------------------
 
 ## 1. Project Objective
 
-Expand my existing FastAPI Personal Library API into **LibraryCore**, a production-style, multi-user backend system that demonstrates practical backend engineering, relational database design, distributed systems fundamentals, application security, performance optimization, reliability and cloud deployment.
+Expand the existing FastAPI Personal Library API into **LibraryCore**, a
+production-style, multi-user backend application.
 
-The objective is not simply to implement CRUD endpoints or demonstrate familiarity with different technologies.
+The project should demonstrate that I can design, implement, test,
+deploy and troubleshoot a backend service. The emphasis is on
+engineering fundamentals rather than the number of technologies used.
 
-The focus is on understanding and solving real engineering problems involving:
+The v1 project should demonstrate:
 
-- Database consistency and transaction management.
+-   Relational database design and integrity.
+-   SQLAlchemy 2.0 and PostgreSQL.
+-   Schema evolution using Alembic.
+-   Authentication and authorization.
+-   User-specific resource ownership.
+-   API validation, pagination and filtering.
+-   Transaction boundaries and consistent error handling.
+-   Automated testing.
+-   Containerization and CI.
+-   Cloud deployment and basic observability.
 
-- Concurrency and race conditions.
+The project is not intended to be a tutorial CRUD application. I should
+understand the design decisions, failure modes and trade-offs behind
+each feature.
 
-- Authentication and authorization.
+### 1.1 Success criteria
 
-- Database performance and query optimization.
+By January 10, 2027, the repository should contain a working, tested and
+documented application that another developer can run locally and that I
+can demonstrate through an Azure deployment or a reproducible deployment
+walkthrough.
 
-- Caching and cache invalidation.
+The project must be explainable in a technical interview. I must be able
+to describe what I implemented, why I chose the approach, what
+alternatives I considered, what tests I wrote and what limitations
+remain.
 
-- Background job processing.
+------------------------------------------------------------------------
 
-- API reliability and fault handling.
+## 2. Technology Stack and Scope
 
-- Containerization and CI/CD.
+### 2.1 V1 technology stack
 
-- Cloud infrastructure and deployment.
+  -----------------------------------------------------------------------
+  Area                    Technology              V1 status
+  ----------------------- ----------------------- -----------------------
+  Language                Python                  Required
 
-- Monitoring and performance measurement.
+  API framework           FastAPI                 Required
 
-The final application should demonstrate the ability to design, implement, test, deploy, monitor and troubleshoot a backend system.
+  ORM                     SQLAlchemy 2.0          Required
 
-## 2. Technology Stack
+  Validation              Pydantic                Required
 
-### 2.1 Backend
+  Database                PostgreSQL              Required
 
-- Python
+  Migrations              Alembic                 Required
 
-- FastAPI
+  Testing                 Pytest                  Required
 
-- SQLAlchemy 2.0
+  API testing             FastAPI TestClient /    Required
+                          HTTPX as appropriate    
 
-- Pydantic
+  Containerization        Docker, Docker Compose  Required
 
-### 2.2 Database
+  CI                      GitHub Actions          Required
 
-- PostgreSQL
+  Cloud container         Azure Container         Required for Azure
+  registry                Registry                deployment
 
-- Alembic for database migrations
+  Application hosting     Azure Container Apps    Target deployment
 
-### 2.3 Caching and Background Processing
+  Managed database        Azure Database for      Target deployment
+                          PostgreSQL              
 
-- Redis
+  Logging/monitoring      Structured application  Required at a basic
+                          logs and basic Azure    level
+                          telemetry               
+  -----------------------------------------------------------------------
 
-- RQ (Redis Queue)
+### 2.2 Authentication and security
 
-### 2.4 Authentication and Security
+-   Password hashing using an established password-hashing library.
+-   JWT access-token authentication.
+-   Role-Based Access Control (RBAC).
+-   Resource ownership checks.
+-   Environment-based configuration.
+-   No secrets committed to the repository.
 
-- JWT authentication
+Refresh tokens are optional for v1. Implement them only after
+registration, login, access-token validation and ownership enforcement
+are working and tested.
 
-- Secure password hashing
+### 2.3 Deferred technologies
 
-- Role-Based Access Control (RBAC)
+The following are deliberately excluded from the v1 critical path:
 
-- Refresh-token rotation and revocation
+-   Redis caching.
+-   Redis-backed rate limiting.
+-   RQ or another background-job system.
+-   Azure Managed Redis.
+-   Advanced idempotency implementation.
+-   Extensive distributed concurrency experiments.
+-   Complex autoscaling and multi-environment deployment.
 
-- Secure secrets management
+These may be implemented after v1. Do not add them merely to make the
+technology stack appear larger.
 
-### 2.5 DevOps and Infrastructure
+### 2.4 Scope rule
 
-- Docker
+When a feature threatens the January 10 release, prioritize in this
+order:
 
-- Docker Compose
+1.  Correctness and security.
+2.  PostgreSQL persistence and migrations.
+3.  Authentication, authorization and ownership.
+4.  Automated tests.
+5.  Docker and CI.
+6.  Azure deployment.
+7.  Documentation and measured performance.
+8.  Optional sophistication.
 
-- GitHub Actions
+Do not sacrifice correctness or testing to add more features.
 
-- Azure Container Registry
-
-- Azure Container Apps
-
-### 2.6 Azure Services
-
-- Azure Database for PostgreSQL
-
-- Azure Managed Redis, subject to regional availability and budget
-
-- Azure Key Vault
-
-- Managed Identity
-
-- Application Insights
-
-- Azure Monitor
-
-### 2.7 Testing and Performance
-
-- Pytest
-
-- Unit and integration testing
-
-- Locust for load testing
+------------------------------------------------------------------------
 
 ## 3. Database Design
 
-The application should initially use five core tables.
+The initial v1 data model consists of three core entities: Users,
+Authors and Books.
 
 ### 3.1 Users
 
-Responsible for authentication, authorization and library ownership.
+Responsible for authentication, authorization and account ownership.
 
 Suggested fields:
 
-- id (primary key)
-
-- email (unique)
-
-- password_hash
-
-- role (admin/user)
-
-- is_active
-
-- created_at
-
-- updated_at
+-   `id` --- primary key.
+-   `email` --- unique, non-null.
+-   `password_hash` --- non-null.
+-   `role` --- initially `admin` or `user`.
+-   `is_active` --- account status.
+-   `created_at`.
+-   `updated_at`.
 
 Requirements:
 
-- Secure password hashing.
-
-- Unique email constraint.
-
-- Role-based authorization.
-
-- Active/inactive account handling.
+-   Enforce email uniqueness in the database.
+-   Never store plaintext passwords.
+-   Validate account status during authentication.
+-   Enforce role permissions at the API/service boundary.
+-   Do not rely on frontend or client-side checks for authorization.
 
 A separate Roles table is unnecessary for the initial two-role system.
 
@@ -234,829 +207,861 @@ Represents the shared author catalogue.
 
 Suggested fields:
 
-- id (primary key)
-
-- name
-
-- biography
-
-- created_at
-
-- updated_at
+-   `id` --- primary key.
+-   `name` --- non-null.
+-   `biography` --- nullable.
+-   `created_at`.
+-   `updated_at`.
 
 Requirements:
 
-- One-to-many relationship with Books.
-
-- Appropriate validation and constraints.
-
-- Admin-controlled author creation, modification and deletion.
-
-- Authenticated users can read author information.
+-   One-to-many relationship with Books.
+-   Appropriate validation and database constraints.
+-   Author creation, modification and deletion restricted to
+    administrators.
+-   Authenticated users can read author information.
+-   Deletion behaviour must be explicit when books reference an author.
 
 ### 3.3 Books
 
-Represents books belonging to individual users.
+Represents books owned by individual users.
 
 Suggested fields:
 
-- id (primary key)
-
-- title
-
-- description
-
-- publication_year
-
-- author_id (foreign key referencing Authors)
-
-- owner_id (foreign key referencing Users)
-
-- created_at
-
-- updated_at
+-   `id` --- primary key.
+-   `title` --- non-null.
+-   `description` --- nullable.
+-   `publication_year` --- nullable, with sensible validation.
+-   `author_id` --- foreign key referencing Authors.
+-   `owner_id` --- foreign key referencing Users.
+-   `created_at`.
+-   `updated_at`.
 
 Requirements:
 
-- Maintain the existing one-to-many Author–Book relationship.
+-   Preserve the Author--Book relationship.
+-   Each book record belongs to one user.
+-   Users can access and modify only their own books.
+-   Administrators have explicitly defined administrative access.
+-   A user must not gain access to another user's resource by changing
+    an ID in the request.
+-   Invalid author and owner references must be rejected by application
+    validation and protected by database constraints.
+
+The same author may be associated with books owned by different users.
+
+### 3.4 Database design principles
+
+-   Use primary keys, foreign keys, unique constraints and NOT NULL
+    constraints appropriately.
+-   Use Alembic for schema changes.
+-   Keep transaction boundaries explicit.
+-   Add indexes based on actual query patterns, not speculatively.
+-   Use PostgreSQL as the primary development and integration-test
+    database.
+-   Decide how existing SQLite development data will be migrated or
+    safely recreated.
+-   Do not use ORM relationships as a substitute for database
+    constraints.
+-   Do not run schema creation automatically during application import
+    or normal production startup.
+
+------------------------------------------------------------------------
+
+## 4. V1 Functional and Engineering Requirements
+
+### 4.1 Existing API functionality
+
+Complete and verify CRUD operations for Books and Authors.
+
+-   Create, read, update and delete Books.
+-   Create, read, update and delete Authors, subject to the defined
+    deletion rules.
+-   Validate request payloads.
+-   Return appropriate HTTP status codes.
+-   Handle missing records.
+-   Reject invalid foreign-key references.
+-   Define and test author deletion behaviour when books reference the
+    author.
+-   Avoid leaking internal exceptions or database details in API
+    responses.
+
+### 4.2 PostgreSQL and Alembic
+
+-   Configure the database URL through environment-based settings.
+-   Configure SQLAlchemy 2.0 database access.
+-   Add PostgreSQL as the primary database.
+-   Configure Alembic.
+-   Create and apply the initial migration.
+-   Include Users and the Books ownership relationship.
+-   Verify migration upgrade behaviour.
+-   Verify downgrade behaviour where safe and meaningful.
+-   Ensure tests use an isolated test database.
+-   Do not rely on `Base.metadata.create_all()` as the production
+    schema-management mechanism.
+
+### 4.3 Authentication
+
+Required:
+
+-   User registration.
+-   Login.
+-   Secure password hashing and verification.
+-   JWT access-token creation.
+-   JWT signature and expiry validation.
+-   Authentication dependency for protected endpoints.
+-   Appropriate handling of inactive accounts.
+-   Tests for valid credentials, invalid credentials, missing tokens,
+    invalid tokens and expired tokens.
+
+Optional for v1:
+
+-   Refresh-token rotation.
+-   Refresh-token persistence and revocation.
+-   Logout backed by token revocation.
+
+Do not implement refresh-token complexity before basic authentication is
+correct.
+
+### 4.4 Authorization and resource ownership
+
+-   Define Admin and Regular User roles.
+-   Restrict administrative author mutations to administrators.
+-   Allow authenticated users to read the author catalogue.
+-   Restrict book operations to the owning user unless the caller has an
+    explicitly permitted administrative role.
+-   Enforce ownership in server-side queries and service logic.
+-   Test horizontal privilege escalation: User A must not read, update
+    or delete User B's book by guessing its ID.
+-   Test role restrictions independently from authentication.
+
+### 4.5 API design and reliability
+
+-   Use consistent request and response schemas.
+-   Use appropriate HTTP status codes.
+-   Implement pagination for list endpoints.
+-   Implement useful filtering, such as title or author filtering where
+    appropriate.
+-   Validate pagination bounds.
+-   Define stable ordering for paginated results.
+-   Return consistent error responses.
+-   Keep database transaction boundaries clear.
+-   Roll back failed database operations appropriately.
+-   Avoid N+1 queries where they actually occur.
+-   Add indexes only when supported by query patterns.
+-   Keep configuration out of source code.
 
-- Introduce user-specific book ownership.
+### 4.6 Logging and configuration
 
-- Users should only access and modify their own books.
+-   Use environment-based configuration.
+-   Validate required configuration at startup.
+-   Keep secrets out of Git.
+-   Use structured or consistently formatted application logs.
+-   Avoid logging passwords, access tokens or other secrets.
+-   Include useful context when reporting application failures.
+-   Provide a health endpoint suitable for deployment checks.
 
-- Admins should have appropriate administrative access.
+------------------------------------------------------------------------
 
-- Prevent unauthorized access to another user's resources.
+## 5. Docker and Local Development
 
-The same author can have multiple books, and different users can own their own entries for the same book.
+### 5.1 Docker
 
-### 3.4 Idempotency Records
+-   Create a production-oriented Dockerfile for the API.
+-   Use Docker Compose for local development.
+-   Run the API and PostgreSQL as separate services.
+-   Configure environment variables without hardcoding credentials.
+-   Configure persistent database storage for local development.
+-   Add appropriate health checks.
+-   Ensure the application waits for database readiness or handles
+    initial database unavailability safely.
+-   Run the application as a non-root user where practical.
+-   Keep the image reasonably small without compromising
+    maintainability.
+
+### 5.2 Local developer experience
+
+A developer should be able to:
 
-Responsible for preventing duplicate operations when clients retry requests.
+1.  Clone the repository.
+2.  Configure the documented environment variables.
+3.  Start the required services using Docker Compose.
+4.  Apply Alembic migrations.
+5.  Run the API.
+6.  Execute the automated test suite.
+7.  Access the API documentation.
 
-Suggested fields:
+Document the exact commands in the README.
 
-- id (primary key)
+------------------------------------------------------------------------
 
-- user_id
+## 6. CI/CD
 
-- idempotency_key
+### 6.1 GitHub Actions CI
 
-- request_hash
+The v1 CI pipeline must:
 
-- response_status
+-   Install project dependencies reproducibly.
+-   Run formatting and lint checks.
+-   Run unit tests.
+-   Run integration tests against PostgreSQL where configured.
+-   Validate Alembic migration execution.
+-   Fail the workflow when checks fail.
 
-- response_body (JSONB)
+Use a PostgreSQL service container for CI integration tests if
+practical.
 
-- created_at
+### 6.2 Deployment workflow
 
-- expires_at
+Azure deployment automation is desirable within the deadline, but a
+reliable documented deployment is more important than a fragile
+pipeline.
 
-Requirements:
+Target sequence:
 
-- Unique constraint on (user_id, idempotency_key).
+1.  Code is pushed to GitHub.
+2.  CI checks and tests run.
+3.  A Docker image is built.
+4.  The image is published to Azure Container Registry.
+5.  Database migrations run as a controlled release step.
+6.  Azure Container Apps is updated.
+7.  Health checks verify the new deployment.
+8.  Deployment success or failure is visible.
 
-- Store the original request hash.
+Do not execute migrations independently from every API replica.
 
-- Store the completed response.
+Use short-lived federated authentication such as GitHub Actions OIDC
+where supported and practical. Never commit cloud credentials.
 
-- Return the original result for a repeated request with the same key and payload.
+------------------------------------------------------------------------
 
-- Reject reuse of the same key with a different payload.
+## 7. Azure Deployment
 
-- Handle simultaneous requests using database constraints and transactions.
+### 7.1 Target architecture
 
-- Define how expired records are cleaned up.
+Deploy the API using:
 
-### 3.5 Refresh Tokens
+-   Azure Container Registry for image storage.
+-   Azure Container Apps for application hosting.
+-   Azure Database for PostgreSQL for persistent storage.
+-   Azure logging and monitoring capabilities for basic diagnostics.
 
-Responsible for persistent refresh-token management.
+The API and database must communicate securely. Avoid exposing the
+database publicly unless required and appropriately restricted.
 
-Suggested fields:
+### 7.2 Cost and security constraints
 
-- id (primary key)
+-   Check current regional availability and pricing before provisioning.
+-   Set budgets or cost alerts where available.
+-   Use the smallest suitable resources for a portfolio deployment.
+-   Stop, scale down or delete resources when they are not needed.
+-   Never assume a service is free.
+-   Do not provision Azure Managed Redis for v1.
+-   Do not leave expensive resources running merely to keep a demo
+    online.
 
-- user_id
+### 7.3 Deployment verification
 
-- token_hash
+Verify:
 
-- token_family_id
+-   The deployed application starts successfully.
+-   Database connectivity works.
+-   Migrations have been applied.
+-   Registration and login work.
+-   Protected endpoints enforce authentication.
+-   Resource ownership is enforced.
+-   Health checks succeed.
+-   Logs are accessible.
+-   Secrets are not exposed in logs or repository files.
 
-- expires_at
+If a full Azure deployment cannot be completed safely within the
+deadline, provide a reproducible deployment walkthrough and clearly
+document what was and was not deployed. Do not describe an unverified
+deployment as successful.
 
-- revoked_at
+------------------------------------------------------------------------
 
-- created_at
+## 8. Testing and Performance
 
-Requirements:
+### 8.1 Testing strategy
 
-- Store hashed refresh tokens rather than plaintext tokens.
+Introduce tests alongside each feature.
 
-- Implement refresh-token rotation.
+Required test categories:
 
-- Revoke previously used tokens after rotation.
+**CRUD and validation** - Successful creation, retrieval, update and
+deletion. - Missing resources. - Invalid payloads. - Invalid author
+references. - Author deletion with existing book references.
 
-- Handle expired and revoked tokens.
+**Database** - Unique email constraint. - Foreign-key constraints. - NOT
+NULL constraints. - Migration execution. - Transaction rollback for
+relevant failure paths.
 
-- Detect refresh-token reuse where applicable.
+**Authentication** - Registration. - Duplicate email. - Correct and
+incorrect passwords. - Missing, malformed, invalid and expired tokens. -
+Inactive account behaviour.
 
-- Support logout and token revocation.
+**Authorization** - Admin-only operations. - Regular-user
+restrictions. - Book ownership. - Attempts to access another user's
+books.
 
-### 3.6 Database Design Principles
+**API behaviour** - Pagination boundaries. - Filtering. - Consistent
+error responses. - Appropriate HTTP status codes.
 
-- Use proper foreign keys and constraints.
+**Integration** - Run critical integration tests against PostgreSQL. -
+Do not treat SQLite-only tests as proof that PostgreSQL behaviour is
+correct.
 
-- Define NOT NULL and unique constraints where appropriate.
+### 8.2 Performance measurement
 
-- Add indexes based on actual query patterns.
-
-- Use Alembic for all schema changes.
-
-- Understand transaction boundaries and rollback.
-
-- Use PostgreSQL as the primary development database early in the project.
-
-- Migrate existing SQLite data appropriately or recreate development data when safe.
-
-- Avoid unnecessary tables and abstractions.
-
-### 3.7 Optional Future Tables
-
-- AuditLogs for persistent administrative activity tracking.
-
-- ExportRecords if persistent export history becomes necessary.
-
-These are not required for the initial implementation.
-
-## 4. Functional and Engineering Requirements
-
-### 4.1 Core Backend and Database Engineering
-
-- Complete CRUD operations for Books and Authors.
-
-- Implement proper Author–Book relationships.
-
-- Introduce PostgreSQL.
-
-- Use SQLAlchemy 2.0 ORM patterns.
-
-- Implement Alembic migrations.
-
-- Define appropriate foreign keys, unique constraints and NOT NULL constraints.
-
-- Implement indexes based on query patterns.
-
-- Understand and implement transaction boundaries.
-
-- Handle transaction rollback and database failures.
-
-- Implement pagination, filtering and sorting.
-
-- Investigate N+1 queries.
-
-- Optimize database access using appropriate ORM loading strategies.
-
-- Use EXPLAIN ANALYZE to inspect query execution plans.
-
-### 4.2 Authentication and Authorization
-
-- Implement user registration and login.
-
-- Securely hash passwords.
-
-- Implement JWT access and refresh tokens.
-
-- Implement token expiration and refresh handling.
-
-- Implement refresh-token rotation and revocation.
-
-- Introduce Admin and Regular User roles.
-
-- Implement role-based endpoint authorization.
-
-- Enforce resource ownership.
-
-- Prevent unauthorized access to other users' books.
-
-- Protect sensitive endpoints and configuration.
-
-### 4.3 API Reliability and Data Consistency
-
-- Implement consistent API error responses.
-
-- Use appropriate HTTP status codes.
-
-- Implement request validation using Pydantic.
-
-- Implement idempotency for selected write operations.
-
-- Prevent duplicate resource creation during concurrent requests.
-
-- Handle simultaneous updates and database conflicts.
-
-- Understand transaction isolation and locking.
-
-- Introduce request IDs and structured application logging.
-
-- Implement consistent error handling for database and external service failures.
-
-### 4.4 Redis and Distributed Processing
-
-#### 4.4.1 Caching
-
-- Implement Redis caching for frequently accessed resources.
-
-- Introduce cache expiration using TTL.
-
-- Implement cache invalidation after create, update and delete operations.
-
-- Understand cache-aside patterns.
-
-- Handle Redis unavailability gracefully.
-
-- Test stale-cache scenarios and concurrent access.
-
-#### 4.4.2 Rate Limiting
-
-- Implement Redis-backed rate limiting.
-
-- Apply limits based on authenticated users or client IPs.
-
-- Ensure rate-limit updates are atomic under concurrent requests.
-
-- Define behaviour when Redis becomes unavailable.
-
-#### 4.4.3 Background Jobs
-
-- Implement asynchronous background processing using RQ.
-
-- Run workers independently of FastAPI.
-
-- Implement a practical background task such as CSV library export or report generation.
-
-- Handle job failures and retries.
-
-- Track job status using RQ and Redis.
-
-- Understand what happens when a worker crashes or restarts.
-
-### 4.5 Testing and Quality Assurance
-
-Use Pytest for automated testing.
-
-Implement:
-
-- Unit tests for services and business logic.
-
-- Integration tests against PostgreSQL and Redis.
-
-- Authentication and authorization tests.
-
-- Database constraint tests.
-
-- Transaction rollback tests.
-
-- Concurrent request tests.
-
-- Idempotency tests under simultaneous requests.
-
-- Cache invalidation tests.
-
-- Rate-limiting tests.
-
-- Background job execution and failure tests.
-
-- API validation and error-response tests.
-
-Testing should be introduced alongside each feature, not postponed until the end.
-
-### 4.6 Docker and CI/CD
-
-#### 4.6.1 Docker
-
-- Create production-oriented Dockerfiles.
-
-- Use Docker Compose for local development.
-
-- Containerize FastAPI and the background worker independently.
-
-- Configure PostgreSQL and Redis containers.
-
-- Use environment-based configuration.
-
-- Implement appropriate health checks.
-
-#### 4.6.2 GitHub Actions
-
-Implement CI/CD workflows that:
-
-- Run linting and formatting checks.
-
-- Execute automated tests.
-
-- Validate database migrations.
-
-- Build Docker images.
-
-- Publish images to Azure Container Registry.
-
-- Deploy the application to Azure.
-
-Use secure GitHub-to-Azure authentication, preferably OpenID Connect, rather than storing long-lived cloud credentials in repository secrets.
-
-## 5. Azure Cloud Deployment
-
-Deploy the application using Microsoft Azure.
-
-### 5.1 Infrastructure
-
-- Create a personal Azure account and subscription.
-
-- Understand Azure Portal and Azure CLI.
-
-- Create and organize Azure resource groups.
-
-- Understand regions, resource provisioning and pricing.
-
-- Deploy FastAPI using Azure Container Apps.
-
-- Store Docker images in Azure Container Registry.
-
-- Use Azure Database for PostgreSQL.
-
-- Configure Azure Managed Redis, subject to availability and budget.
-
-- Deploy the background worker as a separate containerized service.
-
-### 5.2 Security
-
-- Store application secrets in Azure Key Vault.
-
-- Configure Managed Identity for supported Azure service-to-service authentication.
-
-- Avoid hardcoded credentials and secrets.
-
-- Configure database authentication securely.
-
-- Understand Azure RBAC and access control.
-
-- Restrict unnecessary public access to infrastructure.
-
-### 5.3 Monitoring and Reliability
-
-- Integrate Application Insights.
-
-- Implement structured logging.
-
-- Implement request correlation IDs.
-
-- Implement health and readiness endpoints.
-
-- Monitor API failures and latency.
-
-- Monitor database and container resource usage.
-
-- Understand how to troubleshoot deployment and connectivity failures.
-
-- Investigate application exceptions using telemetry.
-
-### 5.4 Deployment Pipeline
-
-The deployment pipeline should follow a controlled sequence:
-
-1. Code changes pushed to GitHub.
-
-2. Automated linting and tests.
-
-3. Docker image built.
-
-4. Image published to Azure Container Registry.
-
-5. Database migrations executed as a controlled deployment step.
-
-6. Azure Container Apps updated.
-
-7. Health checks performed.
-
-8. Deployment success or failure reported.
-
-Database migrations must not independently execute from every API replica.
-
-## 6. Performance and Load Testing
-
-Use Locust to evaluate API performance.
+Run a small, repeatable Locust test if the core application and
+deployment work is complete.
 
 Measure:
 
-- Requests per second (throughput).
-
-- p50 latency.
-
-- p95 latency.
-
-- p99 latency.
-
-- Error rate.
-
-- Database query performance.
-
-- Cached versus uncached response performance.
-
-Conduct baseline and optimized performance tests.
-
-Test scenarios should include:
-
-- Reading books with pagination.
-
-- Filtering books.
-
-- Authenticated write operations.
-
-- Concurrent requests.
-
-- Redis caching enabled and disabled.
-
-- Increasing concurrent user loads.
+-   Requests per second.
+-   p50 latency.
+-   p95 latency.
+-   p99 latency where the sample size makes it meaningful.
+-   Error rate.
 
 Document:
 
-- Test environment and resource configuration.
+-   Test environment.
+-   Database and application configuration.
+-   Dataset size.
+-   Concurrent users.
+-   Test duration.
+-   Results and limitations.
+
+Do not claim performance improvements without before-and-after
+measurements. Performance testing must not delay core correctness,
+security, deployment or documentation.
+
+------------------------------------------------------------------------
+
+## 9. Engineering Decisions to Demonstrate
+
+The project should provide concrete examples of these engineering
+decisions:
+
+1.  **Relational integrity:** Why foreign keys and constraints are
+    necessary in addition to application validation.
+2.  **Schema evolution:** Why Alembic migrations are used instead of
+    creating tables at application startup.
+3.  **Authentication:** How password hashing and JWT validation work.
+4.  **Authorization:** Why authentication does not automatically imply
+    resource access.
+5.  **Ownership:** How server-side ownership checks prevent horizontal
+    privilege escalation.
+6.  **Transactions:** Which operations need a transaction and what
+    should happen when they fail.
+7.  **Pagination:** Why unbounded list endpoints are problematic.
+8.  **Query performance:** How to inspect and address an actual
+    inefficient query.
+9.  **Containerization:** How the API and database are configured and
+    run independently.
+10. **Deployment:** How configuration, migrations, health checks and
+    application logs work in the deployed environment.
+
+The goal is not to add artificial complexity. Each decision should be
+supported by implementation, tests and an explanation.
+
+------------------------------------------------------------------------
+
+## 10. V1 Definition of Done
+
+LibraryCore v1 is complete only when the applicable criteria below have
+been verified.
+
+### Application
+
+-   [ ] Existing Books and Authors CRUD operations work.
+-   [ ] Request and response schemas are consistent.
+-   [ ] Invalid and missing resources are handled correctly.
+-   [ ] Author deletion behaviour is explicit and tested.
+
+### Database
+
+-   [ ] PostgreSQL is the primary database.
+-   [ ] SQLAlchemy 2.0 configuration works.
+-   [ ] Alembic migrations work.
+-   [ ] Users, Authors and Books are represented correctly.
+-   [ ] Foreign keys and required constraints are enforced.
+-   [ ] Books have user ownership.
+-   [ ] Migration instructions are documented.
+
+### Security
+
+-   [ ] Password hashing works.
+-   [ ] Registration and login work.
+-   [ ] JWT access-token validation works.
+-   [ ] Admin and Regular User permissions work.
+-   [ ] User-specific book ownership is enforced.
+-   [ ] Unauthorized cross-user access is tested.
+-   [ ] Secrets are not committed or logged.
+
+### API engineering
+
+-   [ ] Pagination works.
+-   [ ] Filtering works where specified.
+-   [ ] Error responses are consistent.
+-   [ ] Transaction handling is correct for implemented operations.
+-   [ ] Configuration is environment-based.
+
+### Quality
+
+-   [ ] Unit tests pass.
+-   [ ] PostgreSQL integration tests pass.
+-   [ ] Authentication and authorization tests pass.
+-   [ ] Critical failure paths are tested.
+-   [ ] Lint and formatting checks pass.
+
+### Delivery
+
+-   [ ] Docker image builds.
+-   [ ] Docker Compose starts the local application and database.
+-   [ ] GitHub Actions CI passes.
+-   [ ] Azure deployment is verified, or a reproducible deployment
+    walkthrough is documented.
+-   [ ] Health checks work.
+-   [ ] Application logs are accessible.
+
+### Documentation
 
-- Dataset size.
+-   [ ] README contains setup instructions.
+-   [ ] Architecture diagram is included.
+-   [ ] Database ER diagram is included.
+-   [ ] API usage is documented.
+-   [ ] Environment variables are documented without exposing secrets.
+-   [ ] Tests and migrations are documented.
+-   [ ] Known limitations and deferred features are listed.
+-   [ ] Performance results are documented if measured.
 
-- Number of concurrent users.
+A checkbox must not be marked complete merely because code exists.
+Verify behaviour through tests, execution or deployment evidence.
 
-- Test duration.
+------------------------------------------------------------------------
 
-- Bottlenecks identified.
+## 11. Post-V1 Backlog
 
-- Optimizations implemented.
+These features are useful learning opportunities but are not required
+for the January 10 release.
 
-- Before-and-after performance results.
+### 11.1 Redis caching
+
+-   Cache-aside pattern.
+-   TTL configuration.
+-   Cache invalidation after writes.
+-   Stale-cache behaviour.
+-   Graceful handling of Redis unavailability.
 
-Never report unmeasured performance improvements.
+### 11.2 Rate limiting
 
-## 7. Engineering Challenges to Demonstrate
+-   Redis-backed rate limiting.
+-   Per-user or per-IP limits.
+-   Atomic updates under concurrent requests.
+-   Defined behaviour when Redis is unavailable.
 
-The project should explicitly demonstrate the following:
+### 11.3 Background processing
 
-1. Consistency: Prevent inconsistent database state during concurrent operations.
+-   Independent worker process.
+-   RQ or an alternative queue.
+-   CSV export or report-generation job.
+-   Retry and failure handling.
+-   Job status tracking.
 
-2. Concurrency: Handle simultaneous requests, duplicate submissions and conflicting updates.
+### 11.4 Idempotency
 
-3. Database performance: Use indexes, query plans and appropriate ORM loading strategies.
+-   Idempotency records.
+-   Request hashing.
+-   Repeated request behaviour.
+-   Rejection of key reuse with a different payload.
+-   Concurrent duplicate-request handling.
+-   Expiry and cleanup.
 
-4. Cache consistency: Prevent stale cached data after database modifications.
+### 11.5 Advanced database and distributed-systems work
 
-5. Reliability: Handle database, Redis and background worker failures.
+-   Optimistic or pessimistic locking where justified.
+-   More extensive concurrent request tests.
+-   Deeper transaction-isolation experiments.
+-   Advanced query optimization.
+-   Failure injection.
 
-6. Security: Enforce authentication, authorization and secure secret management.
+### 11.6 Advanced cloud work
 
-7. Observability: Identify failures and performance bottlenecks through logs and telemetry.
+-   Azure Key Vault integration.
+-   Managed Identity integration.
+-   More complete telemetry using Application Insights.
+-   Autoscaling experiments.
+-   Separate staging and production environments.
+-   Advanced deployment rollback strategies.
 
-8. Scalability: Understand how API replicas and background workers behave under increasing load.
+Implement these after v1 only when they provide a clear learning or
+portfolio benefit.
 
-The objective is to understand the engineering trade-offs behind these implementations, not merely to make them work.
+------------------------------------------------------------------------
 
-## 8. Final Deployment Architecture
+## 12. Codex Working Agreement
 
-The final logical architecture should consist of:
+Codex is used as an interactive engineering mentor and code reviewer. It
+must not act as an autonomous implementation agent.
 
-- FastAPI API service deployed on Azure Container Apps.
+The repository-level behaviour is defined in `AGENTS.md`. This section
+records the project-specific expectations.
 
-- Independent background worker deployed as a separate containerized service.
+### 12.1 Before a task
 
-- Azure Database for PostgreSQL for persistent storage.
+Codex must:
 
-- Azure Managed Redis for caching, rate limiting and job queues.
+1.  Read the relevant repository instructions.
+2.  Inspect the existing implementation before suggesting changes.
+3.  Consult the relevant sections of this plan.
+4.  Identify the current state rather than assuming the roadmap is
+    current.
+5.  Explain the engineering problem and relevant trade-offs.
+6.  Identify the files or components involved.
+7.  Break the task into manageable steps.
+8.  Define acceptance criteria and tests.
 
-- Azure Key Vault for secrets.
+### 12.2 During implementation
 
-- Azure Container Registry for Docker images.
+-   Do not write the complete implementation unless I explicitly request
+    it.
+-   Do not modify files or implement features autonomously.
+-   Give exactly one actionable implementation step at a time.
+-   Give one hint at a time when I am stuck.
+-   Use small illustrative snippets only when needed to explain a
+    concept.
+-   Wait for me to implement the changes.
+-   Do not move to the next task before reviewing the current one.
 
-- GitHub Actions for CI/CD.
+### 12.3 During review
+
+Review my actual code for:
 
-- Application Insights for monitoring and diagnostics.
+-   Correctness.
+-   Maintainability.
+-   Security.
+-   Database integrity.
+-   Transaction boundaries.
+-   Concurrency risks where relevant.
+-   Performance.
+-   Error handling.
+-   Test coverage.
+
+Explain the reason for each important issue. Prefer the smallest
+necessary correction over an unnecessary rewrite.
+
+### 12.4 Completion and progress
+
+A task is complete only when:
+
+-   Its acceptance criteria are satisfied.
+-   Relevant tests have been run.
+-   Failures have been understood and addressed.
+-   The implementation has been reviewed.
+-   Any remaining limitation is documented.
+
+Distinguish between:
+
+-   **Implemented:** Code exists.
+-   **Tested:** Relevant tests or manual verification pass.
+-   **Deployed:** The deployed environment has been verified.
+
+Do not infer completion from the existence of files or code.
+
+------------------------------------------------------------------------
+
+## 13. Portfolio and Interview Goals
+
+The repository should demonstrate:
+
+-   A coherent backend architecture.
+-   Secure authentication and authorization.
+-   PostgreSQL schema design and migrations.
+-   Correct ownership enforcement.
+-   Automated testing.
+-   Docker-based local development.
+-   CI through GitHub Actions.
+-   A working Azure deployment or reproducible deployment walkthrough.
+-   Clear architecture and database documentation.
+-   Honest performance measurements and known limitations.
+
+The README should explain the problem, architecture, technology choices,
+local setup, API usage, testing, deployment and limitations.
+
+The resume should describe only features that are implemented and
+verified. Do not list deferred technologies as implemented project
+capabilities.
+
+------------------------------------------------------------------------
+
+## 14. Implementation Order
+
+Follow this order. A phase must be implemented, tested and reviewed
+before moving to the next phase. The exact next task must be chosen
+after inspecting the repository's actual state.
+
+### Phase 1 --- Stabilize the existing API
+
+-   Inspect current application structure.
+-   Review models, schemas, routes and database session management.
+-   Complete and test Books and Authors CRUD.
+-   Verify relationship and deletion behaviour.
+-   Fix schema/database validation mismatches.
+-   Remove hardcoded configuration.
+-   Avoid database creation at application import.
+-   Update the existing README.
+
+### Phase 2 --- PostgreSQL and Alembic
+
+-   Configure PostgreSQL.
+-   Configure environment-based database settings.
+-   Verify SQLAlchemy 2.0 patterns.
+-   Set up Alembic.
+-   Create and apply migrations.
+-   Introduce Users.
+-   Add `owner_id` to Books.
+-   Add and verify constraints.
+-   Test migration execution against a clean database.
+
+### Phase 3 --- Authentication and authorization
+
+-   Implement registration.
+-   Implement password hashing.
+-   Implement login.
+-   Implement JWT access tokens.
+-   Add authentication dependencies.
+-   Introduce Admin and Regular User roles.
+-   Enforce role permissions.
+-   Enforce book ownership.
+-   Add authentication, authorization and cross-user access tests.
+
+### Phase 4 --- API reliability
+
+-   Implement pagination.
+-   Implement filtering.
+-   Standardize error responses.
+-   Define transaction boundaries.
+-   Verify rollback behaviour.
+-   Add useful indexes based on actual queries.
+-   Inspect and fix demonstrated N+1 queries.
+
+### Phase 5 --- Testing and containerization
+
+-   Complete unit tests.
+-   Complete PostgreSQL integration tests.
+-   Add authentication and ownership tests.
+-   Create the production-oriented Dockerfile.
+-   Configure Docker Compose.
+-   Run the API and PostgreSQL locally.
+-   Add health checks.
+-   Verify a clean local setup using documented instructions.
 
-The architecture should support independent API and worker scaling.
+### Phase 6 --- CI/CD
+
+-   Add GitHub Actions.
+-   Run lint and formatting checks.
+-   Run automated tests.
+-   Validate migrations.
+-   Build the Docker image.
+-   Confirm CI fails when a required check fails.
+
+### Phase 7 --- Azure deployment
+
+-   Check service availability and cost.
+-   Provision the minimum required Azure resources.
+-   Configure Azure Container Registry.
+-   Deploy to Azure Container Apps.
+-   Configure Azure Database for PostgreSQL.
+-   Configure environment variables and secrets safely.
+-   Apply migrations as a controlled step.
+-   Verify application health, authentication and database access.
+-   Confirm logs are accessible.
+
+### Phase 8 --- Release preparation
+
+-   Run regression and smoke tests.
+-   Run a small repeatable load test if time permits.
+-   Complete architecture and ER diagrams.
+-   Finish README and deployment instructions.
+-   Document known limitations.
+-   Verify the repository from a clean setup.
+-   Tag the v1 release.
+
+------------------------------------------------------------------------
+
+## 15. Current Progress and Next Task
+
+**Last recorded checkpoint:** December 9, 2026.
+
+The following is based on the visible development checkpoint and must be
+verified against the repository before being treated as the complete
+current status.
+
+### 15.1 Observed repository state
+
+The visible repository includes:
+
+-   FastAPI application (`main.py`).
+-   SQLAlchemy models (`models.py`).
+-   Database module (`database.py`).
+-   Pydantic schemas (`schemas.py`).
+-   Pytest test directory.
+-   SQLite database file.
+-   README.
+-   `AGENTS.md`.
+-   `docs/PROJECT_PLAN.md`.
+
+The existing application has been described as containing:
+
+-   FastAPI application.
+-   SQLAlchemy models for Authors and Books.
+-   One-to-many Author--Book relationship.
+-   Create and Read operations.
+-   SQLite database/session management.
+
+At the latest visible checkpoint, three author-deletion tests had
+passed. The next test discussed was rejection of a book referencing a
+nonexistent author.
+
+### 15.2 Status must be verified
+
+Do not assume the following are complete without inspecting the
+repository:
+
+-   All Books CRUD operations.
+-   All Authors CRUD operations.
+-   Invalid foreign-key tests.
+-   Full test suite.
+-   Schema and database constraint alignment.
+-   Configuration cleanup.
+-   README accuracy.
+
+### 15.3 Immediate next task
+
+**Continue stabilizing and testing the existing API before introducing
+PostgreSQL.**
+
+First inspect the current repository and test suite. Confirm exactly
+which CRUD operations and relationship behaviours are implemented and
+tested.
+
+Then identify the single highest-priority missing test or correction. Do
+not start PostgreSQL integration until the existing API behaviour is
+understood and the current phase is reviewed.
 
-## 9. Documentation Requirements
-
-The GitHub repository must include:
-
-- Project overview and technical objectives.
-
-- Architecture diagram.
-
-- Database schema and entity relationship diagram.
-
-- API documentation.
-
-- Local setup instructions.
-
-- Environment configuration documentation.
-
-- Database migration instructions.
-
-- Testing instructions.
-
-- Docker and deployment instructions.
-
-- CI/CD workflow explanation.
-
-- Azure infrastructure overview.
-
-- Load-testing methodology and results.
-
-- Engineering decisions and trade-offs.
-
-- Known limitations and future improvements.
-
-Include a dedicated section explaining important engineering decisions, such as:
-
-- Why PostgreSQL was selected.
-
-- Why Redis caching was introduced.
-
-- How cache invalidation works.
-
-- How idempotency is enforced.
-
-- How transactions protect data consistency.
-
-- How the application handles external service failures.
-
-- How database queries were optimized.
-
-- How deployment and monitoring work.
-
-## 10. Definition of Done
-
-The project is considered complete when:
-
-- Core API functionality is implemented.
-
-- Authentication and authorization work correctly.
-
-- User-specific book ownership is enforced.
-
-- PostgreSQL migrations and constraints are implemented.
-
-- Transactions and idempotency work correctly.
-
-- Redis caching and rate limiting work correctly.
-
-- Background jobs execute independently.
-
-- Unit and integration tests pass.
-
-- Concurrency scenarios have been tested.
-
-- Dockerized services run locally.
-
-- GitHub Actions CI/CD pipeline works.
-
-- The application is deployed on Azure.
-
-- Key Vault and supported Managed Identity integrations are configured.
-
-- Application Insights receives application telemetry.
-
-- Load testing has been completed with documented results.
-
-- Repository documentation is sufficient for another developer to run and understand the system.
-
-## 11. Project Execution Guidelines
-
-Act as a Senior Backend Engineering Mentor.
-
-I want to implement this project myself and understand the engineering decisions behind it.
-
-Do not write the implementation code for me unless I explicitly request it.
-
-### 11.1 Task Workflow
-
-1. Inspect the existing repository before suggesting modifications.
-
-2. Explain the engineering problem being solved.
-
-3. Explain the relevant concepts and trade-offs.
-
-4. Identify the files and components I should work on.
-
-5. Break the task into manageable implementation steps.
-
-6. Define acceptance criteria.
-
-7. Suggest appropriate tests.
-
-8. Wait for me to implement the changes.
-
-9. Review my implementation and identify design flaws, security problems, performance issues and incorrect assumptions.
-
-### 11.2 Additional Rules
-
-- Never restart or rewrite the existing project without justification.
-
-- Do not dump complete code implementations.
-
-- Do not introduce unnecessary technologies or abstractions.
-
-- Do not skip important engineering concepts.
-
-- Do not move to the next task before reviewing the current task.
-
-- Challenge incorrect technical decisions.
-
-- Prioritize correctness and understanding over implementation speed.
-
-Give me exactly ONE next task at a time.
-
-## 12. Certification Goal
-
-- Pass Microsoft Azure Fundamentals (AZ-900).
-
-- Obtain the certification and add it to my resume and LinkedIn.
-
-## 13. Portfolio Goals
-
-- Complete and deploy **LibraryCore — Multi-User Library Management Backend**.
-
-- Have a publicly accessible API or documented deployment.
-
-- Maintain a clean GitHub repository.
-
-- Include architecture documentation and actual performance benchmarks.
-
-- Be able to explain the implementation and engineering trade-offs in technical interviews.
-
-## 14. Project Scope and Final Objective
-
-The project should prioritize backend engineering depth and practical Azure experience.
-
-Avoid adding frontend development, AI features, microservices or unnecessary infrastructure to this project.
-
-The final objective is to demonstrate genuine backend engineering ability, not merely familiarity with a large technology stack.
-
-## 15. Implementation Order
-
-Build the project incrementally in the following order. Do not begin later phases until the current phase has been implemented, tested and reviewed.
-
-### Phase 1 — Complete the Existing API
-
-- Finish Update and Delete operations for Books and Authors.
-- Validate Author–Book relationship behaviour.
-- Handle missing records and invalid foreign keys.
-- Use appropriate HTTP status codes.
-- Add tests for CRUD behaviour, validation and relationship constraints.
-
-### Phase 2 — PostgreSQL and Database Migrations
-
-- Introduce PostgreSQL as the primary development database.
-- Configure SQLAlchemy 2.0 database access.
-- Introduce Alembic.
-- Create and apply the initial migration.
-- Add the Users table and the `owner_id` relationship on Books.
-- Add database constraints and indexes based on actual access patterns.
-- Plan how existing SQLite records will be migrated or safely recreated.
-- Verify migration upgrade and downgrade behaviour.
-
-### Phase 3 — Authentication, Authorization and Ownership
-
-- Implement user registration and login.
-- Implement password hashing and JWT access tokens.
-- Implement refresh-token rotation and revocation.
-- Enforce Admin and Regular User permissions.
-- Enforce user-specific book ownership.
-- Add authentication, authorization and ownership tests.
-
-### Phase 4 — API Reliability and Database Correctness
-
-- Implement pagination, filtering and sorting.
-- Implement structured errors and request correlation IDs.
-- Implement idempotency records and concurrent duplicate-request handling.
-- Define transaction boundaries and rollback behaviour.
-- Handle conflicting updates and database failures.
-- Inspect query plans and address N+1 queries.
-
-### Phase 5 — Redis and Background Processing
-
-- Add Redis to the local Docker Compose environment.
-- Implement cache-aside behaviour and TTL.
-- Implement cache invalidation.
-- Implement atomic Redis-backed rate limiting.
-- Implement an independent RQ worker.
-- Add a practical export or report-generation job.
-- Test Redis and worker failure scenarios.
-
-### Phase 6 — Testing and Containerization
-
-- Build unit and integration tests alongside the implementation.
-- Run integration tests against PostgreSQL and Redis.
-- Add concurrency and failure-path tests.
-- Create production-oriented Dockerfiles.
-- Run the API, worker, PostgreSQL and Redis locally using Docker Compose.
-- Add health checks and configuration validation.
-
-### Phase 7 — CI/CD and Azure Deployment
-
-- Create GitHub Actions workflows for linting, tests and migration validation.
-- Build and publish images to Azure Container Registry.
-- Provision Azure resources with cost and regional availability in mind.
-- Deploy the API and worker to Azure Container Apps.
-- Configure Azure Database for PostgreSQL and managed Redis.
-- Configure Key Vault and supported Managed Identity integrations.
-- Run database migrations as a controlled release step.
-- Configure Application Insights and verify telemetry.
-
-### Phase 8 — Performance, Documentation and Final Review
-
-- Establish a repeatable Locust baseline.
-- Measure p50, p95 and p99 latency, throughput and error rate.
-- Compare cached and uncached requests.
-- Identify and address measured bottlenecks.
-- Document the environment, dataset, concurrency and test duration.
-- Complete the architecture diagram, database diagram and engineering decision records.
-- Verify the deployment and repository from a clean setup.
-
-## 16. Current Progress and Immediate Next Task
-
-### Current implementation status
-
-The existing project currently has:
-
-- FastAPI application.
-- SQLAlchemy models for Authors and Books.
-- One-to-many Author–Book relationship.
-- Create operations for Authors and Books.
-- Read operations for Authors and Books.
-- SQLite database and session management.
-
-### Immediate next task
-
-Complete Update and Delete operations for the existing Books and Authors resources.
-
-Before changing the architecture:
-
-1. Inspect the existing models, schemas, routes and database session management.
-2. Review how the current Create and Read operations are structured.
-3. Identify any correctness issues in the existing implementation.
-4. Implement Update and Delete incrementally.
-5. Add tests for successful updates, successful deletions, missing records, invalid relationships and relevant constraint behaviour.
-
-After this task is reviewed and complete, move to PostgreSQL and Alembic.
-
-Do not restart the project or introduce authentication, Redis or Azure deployment before the existing API and its data model have been reviewed.
-
-## 17. Timeline and Career Milestone
-
-**Project completion target:** December 15, 2026  
-**Job application start date:** January 15, 2027  
-**Suggested project effort:** Approximately 15–20 focused hours per week during this compressed schedule, adjusted around full-time work. This is an aggressive target and requires strict scope control.
-
-### Certification milestone
-
-- Prepare for Microsoft Azure Fundamentals (AZ-900).
-- Target the AZ-900 exam by December 20, 2026.
-- Use the PwC certification voucher if its eligibility, coverage and expiry terms permit.
-- Keep the certification profile associated with a personal Microsoft account.
-- Add the certification to the resume and LinkedIn after passing.
-
-### Project milestones
-
-The project deadline has been moved forward to **December 15, 2026**. This is an aggressive four-week schedule. Work in small increments, keep the scope frozen and prioritize a working, tested deployment over optional sophistication.
-
-| Period | Target outcome |
-|---|---|
-| November 18–22, 2026 | Finish Update and Delete for Books and Authors; add tests; move the development database to PostgreSQL; configure Alembic and create the initial migration |
-| November 23–28, 2026 | Add the Users table; implement password hashing, JWT access/refresh tokens, RBAC and user-specific book ownership; migrate the existing schema safely |
-| November 29–December 3, 2026 | Implement pagination, filtering, structured errors, transaction handling and idempotency; add database constraints and query-focused indexes |
-| December 4–7, 2026 | Implement Redis caching and invalidation, rate limiting, and one useful RQ background job; run the API and worker locally with PostgreSQL and Redis |
-| December 8–10, 2026 | Complete critical unit/integration tests, concurrency and failure-path tests; create Dockerfiles and Docker Compose; establish GitHub Actions CI for linting, migrations and tests |
-| December 11–13, 2026 | Deploy the API to Azure Container Apps; publish the image to Azure Container Registry; connect Azure Database for PostgreSQL; configure Key Vault, supported Managed Identity access and basic Application Insights telemetry |
-| December 14–15, 2026 | Run a repeatable Locust test; document p50/p95/p99 latency, throughput and error rate; finish architecture and setup documentation; verify the deployed application and freeze the release |
-
-**Scope control for the December 15 deadline:**
-
-- The required outcome is one correctly deployed API, one independently runnable background worker, a working CI pipeline, core security and data-consistency features, and documented performance results.
-- Keep advanced features such as elaborate refresh-token reuse detection, multiple deployment environments, autoscaling experiments, extensive failure-injection scenarios and a sophisticated audit system out of the critical path. Add them only after the required release works.
-- Use Docker Compose locally for PostgreSQL and Redis. Provision Azure Managed Redis only if the service is available in the chosen region and the cost fits the budget; otherwise document the Redis hosting choice and keep the local integration fully tested.
-- Do not claim a feature is complete until it has been implemented and tested. If a cloud integration cannot be completed safely by December 15, document the limitation rather than presenting it as deployed.
-
-December 16, 2026–January 14, 2027 is reserved for AZ-900 completion (target exam date remains December 20), fixing issues found during review, polishing the README and GitHub repository, updating the resume and preparing for interviews. Do not use this buffer to expand the project's scope before the first application date.
-
-### January 15 application-readiness criteria
-
-By January 15, the intended outcomes are:
-
-- AZ-900 passed.
-- LibraryCore deployed or accompanied by a reproducible deployment walkthrough.
-- Core backend functionality, authentication and authorization implemented.
-- PostgreSQL migrations and constraints working.
-- Redis caching and rate limiting implemented.
-- Background worker operational.
-- Automated tests and CI pipeline working.
-- Azure deployment, secrets management and monitoring demonstrated.
-- Actual load-test results documented.
-- GitHub README and architecture documentation complete.
-- Able to explain design decisions, trade-offs, failure handling and performance results in interviews.
+After Phase 1 is verified, proceed to PostgreSQL and Alembic.
+
+------------------------------------------------------------------------
+
+## 16. Timeline: December 9 -- January 10
+
+The schedule assumes approximately 15--20 focused hours per week
+alongside full-time work. It is an aggressive target. Reassess the
+schedule based on actual progress rather than marking dates complete
+automatically.
+
+  -----------------------------------------------------------------------
+  Period                              Target outcome
+  ----------------------------------- -----------------------------------
+  Dec 9--11                           Stabilize existing CRUD,
+                                      relationships, validation, tests
+                                      and configuration
+
+  Dec 12--17                          PostgreSQL, SQLAlchemy
+                                      configuration, Alembic, Users table
+                                      and ownership schema
+
+  Dec 18--24                          Registration, password hashing, JWT
+                                      access tokens, RBAC and ownership
+                                      tests
+
+  Dec 25--28                          Pagination, filtering, error
+                                      handling, transaction behaviour and
+                                      indexes
+
+  Dec 29--Jan 1                       Docker, Docker Compose, PostgreSQL
+                                      integration tests and GitHub
+                                      Actions CI
+
+  Jan 2--6                            Azure Container Registry, Container
+                                      Apps, PostgreSQL deployment and
+                                      verification
+
+  Jan 7--10                           Regression testing, documentation,
+                                      architecture diagrams, final
+                                      verification and v1 release
+  -----------------------------------------------------------------------
+
+### 16.1 Schedule adjustment rules
+
+-   The dates are targets, not proof of completion.
+-   If a phase takes longer, reduce optional scope rather than skipping
+    tests.
+-   Do not start Redis or background jobs to compensate for schedule
+    slippage.
+-   Keep a short list of known issues and resolve release-blocking
+    issues first.
+-   Do not expand the project after the v1 scope is frozen.
+-   Keep AZ-900 preparation separate from the project implementation
+    schedule.
+
+------------------------------------------------------------------------
+
+## 17. Release and Application Readiness
+
+### 17.1 January 10 release target
+
+By January 10, aim to have:
+
+-   LibraryCore v1 implemented.
+-   PostgreSQL and Alembic working.
+-   Authentication and authorization working.
+-   User-specific book ownership enforced.
+-   Core API tests passing.
+-   Docker-based local setup working.
+-   GitHub Actions CI passing.
+-   Azure deployment verified, or a reproducible deployment walkthrough.
+-   README and architecture documentation complete.
+-   Known limitations documented.
+
+### 17.2 January 11--14 buffer
+
+Reserve this period for:
+
+-   Fixing release-blocking defects.
+-   Verifying the repository from a clean setup.
+-   Updating the resume and GitHub repository description.
+-   Preparing to explain architecture and engineering decisions.
+-   Final application preparation.
+
+Do not use this buffer to introduce new v1 features.
+
+### 17.3 Certification
+
+AZ-900 is a separate career-development objective. Its preparation and
+exam date should be planned around the project workload and the
+available PwC reimbursement/voucher conditions. Do not make the
+LibraryCore release dependent on passing AZ-900.
+
+------------------------------------------------------------------------
+
+## 18. Project Execution Rules
+
+1.  Work on exactly one implementation task at a time.
+2.  Inspect before changing.
+3.  Understand the problem before writing code.
+4.  Prefer simple, explicit designs over unnecessary abstractions.
+5.  Test each feature as it is implemented.
+6.  Never claim unverified behaviour.
+7.  Keep v1 scope frozen.
+8.  Record meaningful engineering decisions.
+9.  Document limitations honestly.
+10. Prioritize independent understanding over code-generation speed.
+
+**Final objective:** By January 10, 2027, deliver a coherent, secure,
+tested and demonstrable backend system. The quality of the engineering
+and my ability to explain it matter more than the number of technologies
+included.
