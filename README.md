@@ -1,104 +1,53 @@
 # LibraryCore
-### Backend Engineering & Cloud Platform
 
-**LibraryCore** is a production-oriented backend engineering project built with Python and FastAPI. It is being developed to explore real-world backend engineering challenges involving relational database design, authentication, concurrency, caching, reliability, performance optimization and cloud deployment.
+### Backend Engineering & AWS Cloud Platform
 
-The goal is to evolve a basic library management API into a multi-user backend platform with production-style engineering practices.
+**LibraryCore** is a Python/FastAPI backend engineering project evolving from a single-user library API into a secure, PostgreSQL-backed, multi-user application. The emphasis is on relational integrity, authentication and authorization, automated testing, API reliability, reproducible containerized development, and AWS deployment.
 
-**Status:** In Development  
-**Target completion:** December 15, 2026
+> **Status:** In development — transitioning from the SQLite CRUD baseline to PostgreSQL and Alembic.  
+> **Target:** LibraryCore v1 — January 10, 2027 (planned, not released).  
+> **Cloud target:** AWS (not yet deployed).
 
----
+## Project Goals
 
-## Project Objectives
+LibraryCore is intended to demonstrate practical backend engineering decisions rather than maximize the number of frameworks or infrastructure services used.
 
-LibraryCore focuses on backend engineering problems beyond basic CRUD operations.
+The v1 scope includes:
 
-Key engineering areas:
-
-- Relational database design and transaction management.
-- Authentication, authorization and resource ownership.
-- Concurrency control and idempotent operations.
-- Database indexing and query optimization.
-- Redis caching and cache invalidation.
-- Rate limiting and background job processing.
-- API reliability and structured error handling.
-- Containerization and CI/CD.
-- Cloud deployment and application monitoring.
-- Load testing and performance analysis.
-
----
-
-## Technology Stack
-
-### Currently Implemented
-
-| Category | Technology |
-|---|---|
-| Language | Python |
-| Backend Framework | FastAPI |
-| ORM | SQLAlchemy |
-| Data Validation | Pydantic |
-| Database | SQLite |
-
-### Planned Technology Stack
-
-| Category | Technology |
-|---|---|
-| Database | PostgreSQL |
-| Database Migrations | Alembic |
-| Caching | Redis |
-| Background Processing | RQ |
-| Authentication | JWT, RBAC |
-| Containerization | Docker, Docker Compose |
-| CI/CD | GitHub Actions |
-| Container Registry | Azure Container Registry |
-| Cloud Deployment | Azure Container Apps |
-| Secrets Management | Azure Key Vault |
-| Monitoring | Application Insights, Azure Monitor |
-| Testing | Pytest |
-| Load Testing | Locust |
-
----
+- PostgreSQL data modeling, constraints, transactions, and Alembic migrations.
+- Secure registration, login, JWT access-token authentication, RBAC, and ownership enforcement.
+- Validated API operations, pagination, filtering, and consistent error handling.
+- Unit and PostgreSQL integration tests.
+- Docker-based local development and GitHub Actions CI.
+- An AWS deployment or a reproducible deployment walkthrough, with basic logging and health checks.
 
 ## Current Implementation
 
-The application currently contains two primary entities: Authors and Books.
+The current baseline uses **Python, FastAPI, SQLAlchemy, Pydantic, and SQLite**. It models **Authors** and **Books** with a one-to-many Author–Book relationship.
 
-### Database Models
+As of the latest recorded development checkpoint (December 14, 2026):
 
-**Author**
+- Books and Authors CRUD functionality has been implemented in the repository.
+- Seven tests were reported passing, covering core CRUD behavior, request validation, and the Author–Book relationship.
+- PostgreSQL and Alembic are the next phase; cloud deployment, authentication, and multi-user ownership have **not** been verified as implemented.
 
-| Field | Description |
+The test count and feature status reflect the recorded checkpoint, not a fresh execution of the repository's code.
+
+### Existing database model
+
+| Entity | Fields in current SQLite model |
 |---|---|
-| id | Primary key, database-generated |
-| name | Author name |
-| country | Author's country |
-
-**Book**
-
-| Field | Description |
-|---|---|
-| id | Primary key |
-| title | Book title |
-| pages | Number of pages |
-| published_year | Year of publication |
-| author_id | Foreign key referencing Authors |
-
-### Database Relationship
-
-An Author can have multiple Books, while each Book belongs to one Author.
+| Author | `id`, `name`, `country` |
+| Book | `id`, `title`, `pages`, `published_year`, `author_id` |
 
 ```mermaid
 erDiagram
-    AUTHORS ||--o{ BOOKS : writes
-
+    AUTHORS ||--o{ BOOKS : has
     AUTHORS {
         int id PK
         string name
         string country
     }
-
     BOOKS {
         int id PK
         string title
@@ -108,271 +57,154 @@ erDiagram
     }
 ```
 
-### Pydantic Schemas
+> The current schema above is different from the intended v1 schema. It documents what exists rather than depicting planned entities as already shipped.
 
-Request and response validation is implemented using Pydantic.
+## V1 Target Architecture
 
-**Author**
-- `AuthorBase`
-- `AuthorCreate`
-- `AuthorResponse`
+### Technology stack
 
-**Book**
-- `BookBase`
-- `BookCreate`
-- `BookResponse`
-
-The schemas separate incoming request data from database models and API response representations.
-
-### Implemented API Operations
-
-| Entity | Operation | Status |
-|---|---|---|
-| Authors | Create | Implemented |
-| Authors | Read all | Implemented |
-| Authors | Read one | Implemented |
-| Books | Create | Implemented |
-| Books | Read all | Implemented |
-| Books | Read one | Implemented |
-| Books | Update | Planned |
-| Books | Delete | Planned |
-| Authors | Update | Planned |
-| Authors | Delete | Planned |
-
----
-
-## Planned Database Architecture
-
-The database will evolve to support multiple users, authentication, ownership and reliable request processing.
-
-The target design consists of five core tables:
-
-| Table | Responsibility |
+| Area | Planned technology |
 |---|---|
-| Users | Authentication, roles and account management |
-| Authors | Shared author catalogue |
-| Books | Books associated with authors and individual users |
-| IdempotencyRecords | Prevent duplicate operations during request retries |
-| RefreshTokens | Refresh-token rotation and revocation |
+| API | Python, FastAPI, Pydantic |
+| ORM | SQLAlchemy 2.0 |
+| Database | PostgreSQL |
+| Schema migrations | Alembic |
+| Authentication | Password hashing and JWT access tokens |
+| Authorization | Admin/user RBAC and per-user book ownership |
+| Testing | Pytest; FastAPI TestClient / HTTPX |
+| Local development | Docker, Docker Compose |
+| CI | GitHub Actions |
+| Container images | Amazon ECR |
+| Hosting | Amazon ECS with AWS Fargate |
+| Managed database | Amazon RDS for PostgreSQL |
+| AWS permissions and secrets | IAM, AWS Secrets Manager where appropriate |
+| Application logs and metrics | Amazon CloudWatch |
 
-The database will use PostgreSQL with Alembic migrations.
+### Planned data model
 
-The design will incorporate foreign keys, unique constraints, indexes, transaction management and appropriate concurrency controls.
+V1 will use **three core entities**:
 
----
-
-## Planned Engineering Capabilities
-
-### 1. Backend and Database Engineering
-
-- Complete CRUD operations.
-- PostgreSQL integration.
-- Alembic database migrations.
-- Database constraints and indexing.
-- Transaction management and rollback.
-- Pagination, filtering and sorting.
-- N+1 query investigation.
-- Query optimization using `EXPLAIN ANALYZE`.
-
-### 2. Authentication and Authorization
-
-- User registration and login.
-- Secure password hashing.
-- JWT access and refresh tokens.
-- Refresh-token rotation and revocation.
-- Role-Based Access Control (Admin/User).
-- User-specific resource ownership.
-- Protected API endpoints.
-
-### 3. API Reliability and Consistency
-
-- Structured error handling.
-- Consistent HTTP status codes.
-- Idempotent write operations.
-- Concurrent request handling.
-- Database locking and transaction isolation.
-- Request correlation IDs.
-- Structured application logging.
-
-### 4. Redis and Background Processing
-
-**Caching**
-- Redis cache-aside implementation.
-- TTL-based expiration.
-- Cache invalidation.
-- Cache consistency and failure handling.
-
-**Rate Limiting**
-- Redis-backed rate limiting.
-- User-based and IP-based limits.
-- Atomic rate-limit operations.
-
-**Background Jobs**
-- Independent RQ workers.
-- Asynchronous CSV export or report generation.
-- Job failure handling and retries.
-- Job status tracking.
-
-### 5. Testing and Quality Assurance
-
-- Unit testing with Pytest.
-- PostgreSQL and Redis integration tests.
-- Authentication and authorization testing.
-- Transaction and concurrency testing.
-- Idempotency testing.
-- Cache invalidation testing.
-- Background job testing.
-- API validation and error handling tests.
-
-### 6. Docker and CI/CD
-
-- Production-oriented Dockerfiles.
-- Docker Compose for local development.
-- Independent API and worker containers.
-- Automated testing through GitHub Actions.
-- Docker image building and publishing.
-- Automated deployment pipeline.
-
----
-
-## Azure Cloud Architecture
-
-The target deployment architecture will use Microsoft Azure.
+- **Users:** unique email, password hash, account status, and `admin`/`user` role.
+- **Authors:** a shared catalogue, readable by authenticated users and mutable by admins.
+- **Books:** author association and an `owner_id` referencing the user who owns the record.
 
 ```mermaid
-flowchart TD
-    A[API Client] --> B[Azure Container Apps]
-    B --> C[FastAPI Application]
-
-    C --> D[Azure Database for PostgreSQL]
-    C --> E[Azure Managed Redis]
-    C --> F[Azure Key Vault]
-
-    E --> G[Background Worker]
-    C --> H[Application Insights]
-    G --> H
-
-    I[GitHub Actions] --> J[Azure Container Registry]
-    J --> B
-    I --> K[Deployment and Migration]
+erDiagram
+    USERS ||--o{ BOOKS : owns
+    AUTHORS ||--o{ BOOKS : has
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        string role
+        boolean is_active
+    }
+    AUTHORS {
+        int id PK
+        string name
+    }
+    BOOKS {
+        int id PK
+        string title
+        int author_id FK
+        int owner_id FK
+    }
 ```
 
-### Planned Azure Services
+The v1 schema is illustrative; exact column types, constraints, and migration history will be documented after implementation.
 
-| Service | Purpose |
-|---|---|
-| Azure Container Apps | Host the FastAPI application and background worker |
-| Azure Container Registry | Store Docker images |
-| Azure Database for PostgreSQL | Managed relational database |
-| Azure Managed Redis | Caching, rate limiting and job queues |
-| Azure Key Vault | Secure application secrets |
-| Managed Identity | Service-to-service authentication |
-| Application Insights | Application telemetry and diagnostics |
-| Azure Monitor | Infrastructure and resource monitoring |
+### Intended AWS deployment
 
-The deployment will include health checks, structured logging, monitoring and controlled database migrations.
+```mermaid
+flowchart LR
+    Client[API Client] --> ECS[Amazon ECS / AWS Fargate\nFastAPI container]
+    ECS --> RDS[(Amazon RDS\nPostgreSQL)]
+    ECS --> CW[Amazon CloudWatch\nlogs and metrics]
+    ECR[Amazon ECR\ncontainer image] --> ECS
+    GH[GitHub Actions CI/CD] --> ECR
+    IAM[AWS IAM / Secrets Manager] -. credentials and permissions .-> ECS
+```
 
----
+This is a **target architecture**, not a deployed environment. Production networking, public ingress, IAM permissions, secrets, migrations, and estimated costs must be defined and verified during deployment. Amazon ECS/Fargate and RDS may generate ongoing charges.
 
-## Performance and Load Testing
+## V1 Roadmap
 
-Performance will be evaluated using Locust.
+| Phase | Scope | Status |
+|---|---|---|
+| 1. Baseline API | Books/Authors CRUD, validation, relationship behavior, initial tests | Completed under the agreed baseline scope; seven tests reported passing |
+| 2. PostgreSQL and Alembic | PostgreSQL setup, migrations, user model, book ownership column | Next / in progress |
+| 3. Security | Registration, password hashing, JWT, RBAC, ownership tests | Planned |
+| 4. API reliability | Pagination, filtering, error handling, transactions | Planned |
+| 5. Quality and containers | PostgreSQL integration tests, Docker, Compose, health checks | Planned |
+| 6. CI | GitHub Actions: lint, tests, migration validation, build | Planned |
+| 7. AWS deployment | ECR, ECS/Fargate, RDS, IAM/secrets, CloudWatch | Planned |
+| 8. Release | README, diagrams, smoke tests, limitations, optional benchmarks | Planned |
 
-The objective is to measure actual application behaviour under concurrent workloads.
+**Target v1 completion:** January 10, 2027. This date is an objective, not evidence of completion.
 
-Metrics:
+### Explicitly deferred until after v1
 
-- Requests per second (throughput).
-- p50 response latency.
-- p95 response latency.
-- p99 response latency.
-- Error rate.
-- Database query performance.
-- Cached versus uncached response performance.
+Redis caching, Redis-backed rate limiting, RQ/background workers, idempotency records, refresh-token rotation, advanced concurrency and locking experiments, extensive load testing, and autoscaling. These are not current project capabilities.
 
-Performance reports will document:
-
-- Test environment and resource configuration.
-- Dataset size.
-- Concurrent user count.
-- Test duration.
-- Identified bottlenecks.
-- Optimizations performed.
-- Before-and-after measurements.
-
-No performance improvements will be claimed without measured results.
-
----
-
-## Project Roadmap
-
-| Period | Milestone |
-|---|---|
-| Nov 18–22 | Complete CRUD, PostgreSQL and Alembic |
-| Nov 23–28 | Authentication, RBAC and ownership |
-| Nov 29–Dec 3 | Idempotency and API reliability |
-| Dec 4–7 | Redis, caching and background jobs |
-| Dec 8–10 | Testing, Docker and GitHub Actions |
-| Dec 11–13 | Azure deployment and monitoring |
-| Dec 14–15 | Load testing, documentation and final verification |
-
-**Target completion: December 15, 2026.**
-
----
-
-## Running Locally
+## Running Locally (Current SQLite Baseline)
 
 ### Prerequisites
 
-- Python
-- uv package manager
+- Python (use the version specified by `.python-version`).
+- [`uv`](https://docs.astral.sh/uv/).
 
-### Installation
-
-Clone the repository:
+Clone this repository:
 
 ```bash
-git clone https://github.com/Soumya98-dev/Personal-Library-API.git
-cd Personal-Library-API
+git clone https://github.com/Soumya98-dev/LibraryCore-Backend-Engineering-Cloud-Platform.git
+cd LibraryCore-Backend-Engineering-Cloud-Platform
 ```
 
-Install project dependencies:
+Install dependencies:
 
 ```bash
 uv sync
 ```
 
-Start the development server:
+Start the development API:
 
 ```bash
 uv run uvicorn main:app --reload
 ```
 
-The API documentation will be available at:
+API documentation is available locally at:
 
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
+- Swagger UI: <http://127.0.0.1:8000/docs>
+- ReDoc: <http://127.0.0.1:8000/redoc>
 
----
+To run the baseline test suite:
 
-## Engineering Principles
+```bash
+uv run pytest
+```
 
-LibraryCore is being developed with the following principles:
+> These commands describe the current SQLite-oriented development setup. They should be reverified and revised when PostgreSQL, environment configuration, Alembic, and Docker Compose become the default workflow.
 
-1. **Correctness over complexity:** Prefer simple, correct implementations over unnecessary abstractions.
-2. **Consistency:** Maintain data integrity across transactions and concurrent operations.
-3. **Security:** Implement proper authentication, authorization and secrets management.
-4. **Performance:** Optimize based on measurements rather than assumptions.
-5. **Reliability:** Design for database failures, Redis unavailability and background job failures.
-6. **Observability:** Make application behaviour measurable and debuggable.
-7. **Incremental development:** Implement, test and validate one capability at a time.
+## Testing and Engineering Standards
 
----
+Testing is introduced alongside features, with priority on:
 
-## Project Goal
+1. API behavior, request validation, and database constraints.
+2. Authentication, role restrictions, and prevention of cross-user data access.
+3. Transaction rollback and migration correctness.
+4. PostgreSQL-backed integration testing and deployment smoke tests.
 
-The final objective is to build a backend system that demonstrates practical knowledge of Python backend development, relational databases, distributed processing, cloud infrastructure, application reliability and performance engineering.
+Engineering decisions and limitations should be documented rather than hidden. Performance claims require measured results (environment, workload, throughput, latency, and error rate).
 
-Rather than focusing on the number of technologies used, LibraryCore prioritizes understanding the engineering decisions and trade-offs behind a production-style backend application.
+## Documentation and Project Process
 
-**Built with Python, FastAPI and a focus on backend engineering.**
+- [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) — implementation roadmap and acceptance criteria.
+- [`Agents.md`](Agents.md) — development and review rules for AI coding assistance.
+
+**Note:** The existing project plan may still contain Azure-specific deployment steps. Those are superseded by the AWS direction stated here until the plan is updated consistently.
+
+## Release Criteria
+
+LibraryCore v1 can be marked released only after PostgreSQL and migrations, secure authentication, authorization/ownership, critical tests, containerization, CI, and deployment verification (or a clearly documented, reproducible deployment walkthrough) have been completed. Unimplemented or unverified features must remain labeled as planned.
+
+**Current focus:** Set up the local PostgreSQL database `librarycore_dev` and verify the connection before moving to Alembic.
