@@ -5,7 +5,7 @@
 **LibraryCore** is a Python/FastAPI backend engineering project evolving from a single-user library API into a secure, PostgreSQL-backed, multi-user application. The emphasis is on relational integrity, authentication and authorization, automated testing, API reliability, reproducible containerized development, and AWS deployment.
 
 > **Status:** In development — transitioning from the SQLite CRUD baseline to PostgreSQL and Alembic.  
-> **Target:** LibraryCore v1 — January 10, 2027 (planned, not released).  
+> **Target:** LibraryCore v1 — January 10, 2027 (planned).  
 > **Cloud target:** AWS (not yet deployed).
 
 ## Project Goals
@@ -29,9 +29,8 @@ As of the latest recorded development checkpoint (December 14, 2026):
 
 - Books and Authors CRUD functionality has been implemented in the repository.
 - Seven tests were reported passing, covering core CRUD behavior, request validation, and the Author–Book relationship.
-- PostgreSQL and Alembic are the next phase; cloud deployment, authentication, and multi-user ownership have **not** been verified as implemented.
+- PostgreSQL and Alembic are the next phase; cloud deployment, authentication
 
-The test count and feature status reflect the recorded checkpoint, not a fresh execution of the repository's code.
 
 ### Existing database model
 
@@ -56,8 +55,6 @@ erDiagram
         int author_id FK
     }
 ```
-
-> The current schema above is different from the intended v1 schema. It documents what exists rather than depicting planned entities as already shipped.
 
 ## V1 Target Architecture
 
@@ -111,8 +108,6 @@ erDiagram
     }
 ```
 
-The v1 schema is illustrative; exact column types, constraints, and migration history will be documented after implementation.
-
 ### Intended AWS deployment
 
 ```mermaid
@@ -124,8 +119,6 @@ flowchart LR
     GH[GitHub Actions CI/CD] --> ECR
     IAM[AWS IAM / Secrets Manager] -. credentials and permissions .-> ECS
 ```
-
-This is a **target architecture**, not a deployed environment. Production networking, public ingress, IAM permissions, secrets, migrations, and estimated costs must be defined and verified during deployment. Amazon ECS/Fargate and RDS may generate ongoing charges.
 
 ## V1 Roadmap
 
@@ -183,8 +176,6 @@ To run the baseline test suite:
 uv run pytest
 ```
 
-> These commands describe the current SQLite-oriented development setup. They should be reverified and revised when PostgreSQL, environment configuration, Alembic, and Docker Compose become the default workflow.
-
 ## Testing and Engineering Standards
 
 Testing is introduced alongside features, with priority on:
@@ -194,17 +185,9 @@ Testing is introduced alongside features, with priority on:
 3. Transaction rollback and migration correctness.
 4. PostgreSQL-backed integration testing and deployment smoke tests.
 
-Engineering decisions and limitations should be documented rather than hidden. Performance claims require measured results (environment, workload, throughput, latency, and error rate).
-
 ## Documentation and Project Process
 
 - [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) — implementation roadmap and acceptance criteria.
 - [`Agents.md`](Agents.md) — development and review rules for AI coding assistance.
-
-**Note:** The existing project plan may still contain Azure-specific deployment steps. Those are superseded by the AWS direction stated here until the plan is updated consistently.
-
-## Release Criteria
-
-LibraryCore v1 can be marked released only after PostgreSQL and migrations, secure authentication, authorization/ownership, critical tests, containerization, CI, and deployment verification (or a clearly documented, reproducible deployment walkthrough) have been completed. Unimplemented or unverified features must remain labeled as planned.
 
 **Current focus:** Set up the local PostgreSQL database `librarycore_dev` and verify the connection before moving to Alembic.
