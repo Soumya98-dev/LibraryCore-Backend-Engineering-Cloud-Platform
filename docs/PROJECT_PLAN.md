@@ -1,8 +1,8 @@
-# LibraryCore: Backend Engineering & Cloud Platform
+# LibraryCore: Backend Engineering & AWS Cloud Platform
 
 **Target completion:** January 10, 2027\
 **Release:** LibraryCore v1\
-**Application start date:** January 15, 2027\
+**Job application start date:** January 15, 2027\
 **Primary objective:** Build and deploy a secure, tested,
 PostgreSQL-backed multi-user backend that demonstrates practical backend
 and cloud engineering.
@@ -14,7 +14,8 @@ Backend
 > December 9, 2026 to January 10, 2027. The deadline is for a credible
 > v1 release, not for implementing every advanced feature originally
 > considered. Features explicitly marked post-v1 must not enter the
-> critical path.
+> critical path. Updated December 18, 2026 to reflect the December 14
+> baseline checkpoint and the decision to target AWS.
 
 ------------------------------------------------------------------------
 
@@ -27,7 +28,7 @@ Backend
     Requirements](#4-v1-functional-and-engineering-requirements)
 5.  [Docker and Local Development](#5-docker-and-local-development)
 6.  [CI/CD](#6-cicd)
-7.  [Azure Deployment](#7-azure-deployment)
+7.  [AWS Deployment](#7-aws-deployment)
 8.  [Testing and Performance](#8-testing-and-performance)
 9.  [Engineering Decisions to
     Demonstrate](#9-engineering-decisions-to-demonstrate)
@@ -37,8 +38,7 @@ Backend
 13. [Portfolio and Interview Goals](#13-portfolio-and-interview-goals)
 14. [Implementation Order](#14-implementation-order)
 15. [Current Progress and Next Task](#15-current-progress-and-next-task)
-16. [Timeline: December 9 -- January
-    10](#16-timeline-december-9--january-10)
+16. [Timeline: December 18 -- January 10](#16-timeline-december-18--january-10)
 17. [Release and Application
     Readiness](#17-release-and-application-readiness)
 18. [Project Execution Rules](#18-project-execution-rules)
@@ -75,7 +75,7 @@ each feature.
 
 By January 10, 2027, the repository should contain a working, tested and
 documented application that another developer can run locally and that I
-can demonstrate through an Azure deployment or a reproducible deployment
+can demonstrate through an AWS deployment or a reproducible deployment
 walkthrough.
 
 The project must be explainable in a technical interview. I must be able
@@ -89,42 +89,28 @@ remain.
 
 ### 2.1 V1 technology stack
 
-  -----------------------------------------------------------------------
-  Area                    Technology              V1 status
-  ----------------------- ----------------------- -----------------------
-  Language                Python                  Required
+| Area | Technology | V1 status |
+|---|---|---|
+| Language | Python | Required |
+| API framework | FastAPI | Required |
+| ORM | SQLAlchemy 2.0 | Required |
+| Validation | Pydantic | Required |
+| Database | PostgreSQL | Required |
+| Migrations | Alembic | Required |
+| Testing | Pytest, FastAPI TestClient / HTTPX as appropriate | Required |
+| Containerization | Docker, Docker Compose | Required |
+| CI | GitHub Actions | Required |
+| Container registry | Amazon ECR | AWS deployment target |
+| Application hosting | Amazon ECS with AWS Fargate | AWS deployment target |
+| Managed database | Amazon RDS for PostgreSQL | AWS deployment target |
+| Cloud permissions | AWS IAM, GitHub Actions OIDC for automated deployment | Required where applicable |
+| Secrets | AWS Secrets Manager or secure equivalent | Required for deployment |
+| Logging / monitoring | Structured application logs, Amazon CloudWatch | Basic level required |
+| Performance testing | Locust | Optional |
 
-  API framework           FastAPI                 Required
-
-  ORM                     SQLAlchemy 2.0          Required
-
-  Validation              Pydantic                Required
-
-  Database                PostgreSQL              Required
-
-  Migrations              Alembic                 Required
-
-  Testing                 Pytest                  Required
-
-  API testing             FastAPI TestClient /    Required
-                          HTTPX as appropriate    
-
-  Containerization        Docker, Docker Compose  Required
-
-  CI                      GitHub Actions          Required
-
-  Cloud container         Azure Container         Required for Azure
-  registry                Registry                deployment
-
-  Application hosting     Azure Container Apps    Target deployment
-
-  Managed database        Azure Database for      Target deployment
-                          PostgreSQL              
-
-  Logging/monitoring      Structured application  Required at a basic
-                          logs and basic Azure    level
-                          telemetry               
-  -----------------------------------------------------------------------
+Cloud services are planned deployment targets, not prerequisites for local
+backend development. Automated deployment is desirable; a verified manual
+deployment or reproducible deployment walkthrough is acceptable for v1.
 
 ### 2.2 Authentication and security
 
@@ -135,9 +121,9 @@ remain.
 -   Environment-based configuration.
 -   No secrets committed to the repository.
 
-Refresh tokens are optional for v1. Implement them only after
-registration, login, access-token validation and ownership enforcement
-are working and tested.
+Refresh-token persistence, rotation and revocation are explicitly deferred
+until after v1. Document access-token expiry and the lack of server-side
+revocation as a limitation.
 
 ### 2.3 Deferred technologies
 
@@ -146,7 +132,9 @@ The following are deliberately excluded from the v1 critical path:
 -   Redis caching.
 -   Redis-backed rate limiting.
 -   RQ or another background-job system.
--   Azure Managed Redis.
+-   Managed Redis infrastructure (e.g., Amazon ElastiCache).
+-   Refresh-token persistence, rotation and revocation.
+-   Infrastructure as Code (Terraform or AWS CDK).
 -   Advanced idempotency implementation.
 -   Extensive distributed concurrency experiments.
 -   Complex autoscaling and multi-environment deployment.
@@ -164,7 +152,7 @@ order:
 3.  Authentication, authorization and ownership.
 4.  Automated tests.
 5.  Docker and CI.
-6.  Azure deployment.
+6.  AWS deployment.
 7.  Documentation and measured performance.
 8.  Optional sophistication.
 
@@ -197,6 +185,8 @@ Requirements:
 -   Never store plaintext passwords.
 -   Validate account status during authentication.
 -   Enforce role permissions at the API/service boundary.
+-   Public registration always creates a regular user; bootstrap admin
+    accounts through a documented trusted process, not a client-supplied role.
 -   Do not rely on frontend or client-side checks for authorization.
 
 A separate Roles table is unnecessary for the initial two-role system.
@@ -209,7 +199,8 @@ Suggested fields:
 
 -   `id` --- primary key.
 -   `name` --- non-null.
--   `biography` --- nullable.
+-   `country` --- preserve the existing field unless a migration is justified.
+-   `biography` --- optional; not required for v1.
 -   `created_at`.
 -   `updated_at`.
 
@@ -230,8 +221,9 @@ Suggested fields:
 
 -   `id` --- primary key.
 -   `title` --- non-null.
--   `description` --- nullable.
--   `publication_year` --- nullable, with sensible validation.
+-   `pages` --- preserve the existing field and its validation.
+-   `published_year` --- preserve the existing field, with sensible validation.
+-   `description` --- optional; not required for v1.
 -   `author_id` --- foreign key referencing Authors.
 -   `owner_id` --- foreign key referencing Users.
 -   `created_at`.
@@ -241,6 +233,10 @@ Requirements:
 
 -   Preserve the Author--Book relationship.
 -   Each book record belongs to one user.
+-   Derive ownership from the authenticated user on creation; do not
+    trust a caller-supplied owner ID.
+-   When adding non-null ownership, either recreate disposable local data
+    or backfill owners through an explicit migration before enforcing NOT NULL.
 -   Users can access and modify only their own books.
 -   Administrators have explicitly defined administrative access.
 -   A user must not gain access to another user's resource by changing
@@ -314,14 +310,9 @@ Required:
 -   Tests for valid credentials, invalid credentials, missing tokens,
     invalid tokens and expired tokens.
 
-Optional for v1:
-
--   Refresh-token rotation.
--   Refresh-token persistence and revocation.
--   Logout backed by token revocation.
-
-Do not implement refresh-token complexity before basic authentication is
-correct.
+Deferred until after v1: refresh-token rotation, persistence and
+revocation, and logout backed by token revocation. Do not start these
+features during v1.
 
 ### 4.4 Authorization and resource ownership
 
@@ -334,6 +325,9 @@ correct.
 -   Test horizontal privilege escalation: User A must not read, update
     or delete User B's book by guessing its ID.
 -   Test role restrictions independently from authentication.
+-   Test that public registration cannot assign admin privileges, users
+    cannot spoof ownership, and user-scoped list/filter endpoints do not
+    expose another user’s books.
 
 ### 4.5 API design and reliability
 
@@ -413,7 +407,7 @@ practical.
 
 ### 6.2 Deployment workflow
 
-Azure deployment automation is desirable within the deadline, but a
+AWS deployment automation is desirable within the deadline, but a
 reliable documented deployment is more important than a fragile
 pipeline.
 
@@ -422,62 +416,90 @@ Target sequence:
 1.  Code is pushed to GitHub.
 2.  CI checks and tests run.
 3.  A Docker image is built.
-4.  The image is published to Azure Container Registry.
-5.  Database migrations run as a controlled release step.
-6.  Azure Container Apps is updated.
+4.  The tested image is published to Amazon ECR.
+5.  Database migrations run as a controlled one-off ECS task using the
+    release image and permitted database connectivity; stop deployment
+    if migrations fail.
+6.  The ECS service is updated to a task definition referencing the tested image.
 7.  Health checks verify the new deployment.
 8.  Deployment success or failure is visible.
 
 Do not execute migrations independently from every API replica.
 
-Use short-lived federated authentication such as GitHub Actions OIDC
-where supported and practical. Never commit cloud credentials.
+Use GitHub Actions OIDC to assume a narrowly scoped AWS deployment role
+if automated deployment is implemented. Restrict the role trust policy to
+the intended repository and deployment branch or environment. Never
+commit cloud credentials. Manual deployment is acceptable for v1.
 
 ------------------------------------------------------------------------
 
-## 7. Azure Deployment
+## 7. AWS Deployment
 
 ### 7.1 Target architecture
 
-Deploy the API using:
+Deploy the Dockerized FastAPI API using:
 
--   Azure Container Registry for image storage.
--   Azure Container Apps for application hosting.
--   Azure Database for PostgreSQL for persistent storage.
--   Azure logging and monitoring capabilities for basic diagnostics.
+- Amazon ECR for storing tagged container images.
+- Amazon ECS with AWS Fargate for the API service.
+- Amazon RDS for PostgreSQL for persistent relational data.
+- AWS IAM for least-privilege deployment, task execution and application permissions.
+- AWS Secrets Manager (or an appropriately secured equivalent) for sensitive configuration.
+- Amazon CloudWatch for application logs and basic diagnostics.
 
-The API and database must communicate securely. Avoid exposing the
-database publicly unless required and appropriately restricted.
+```mermaid
+flowchart LR
+    Client[API client] --> Ingress[HTTPS ingress]
+    Ingress --> API[ECS service / Fargate]
+    API --> DB[(RDS PostgreSQL)]
+    API --> Logs[CloudWatch]
+    CI[GitHub Actions] --> ECR[Amazon ECR]
+    ECR --> API
+    CI -. deployment role via OIDC .-> API
+    Secrets[Secrets Manager] -. task configuration .-> API
+    Migration[One-off migration task] --> DB
+```
+
+This is a logical target diagram, not proof of a deployed environment.
+Choose and document the exact ingress and networking setup during
+deployment based on security, cost and regional availability. Use HTTPS
+for publicly accessible authenticated endpoints; keep the database
+private, restrict its security group to the application/migration
+security groups, and use encrypted database connectivity. Never expose
+the database directly to the public internet.
 
 ### 7.2 Cost and security constraints
 
--   Check current regional availability and pricing before provisioning.
--   Set budgets or cost alerts where available.
--   Use the smallest suitable resources for a portfolio deployment.
--   Stop, scale down or delete resources when they are not needed.
--   Never assume a service is free.
--   Do not provision Azure Managed Redis for v1.
--   Do not leave expensive resources running merely to keep a demo
-    online.
+- Check current regional availability and estimate the full cost before provisioning.
+- Include ECS/Fargate, RDS, ECR storage, CloudWatch logs, ingress/load balancing,
+  public IPv4 and any NAT gateway or VPC endpoint costs as applicable.
+- Configure AWS Budgets alerts before deploying; alerts do not automatically cap spending.
+- Verify whether the AWS account has applicable credits or Free Tier benefits.
+  The PwC certification voucher is not an infrastructure credit.
+- Use the smallest suitable resources for a portfolio demonstration.
+- Use least-privilege IAM roles; avoid permanent access keys and never commit secrets.
+- Do not provision ElastiCache, background workers or autoscaling for v1.
+- Delete or stop unneeded resources after verification, including separately
+  billed networking and storage resources. Preserve only documentation or
+  sanitized demonstration evidence where appropriate.
 
 ### 7.3 Deployment verification
 
 Verify:
 
--   The deployed application starts successfully.
--   Database connectivity works.
--   Migrations have been applied.
--   Registration and login work.
--   Protected endpoints enforce authentication.
--   Resource ownership is enforced.
--   Health checks succeed.
--   Logs are accessible.
--   Secrets are not exposed in logs or repository files.
+- The chosen infrastructure and permissions are documented.
+- The deployed application starts and passes health checks.
+- Secure database connectivity works and migrations have been applied once.
+- Registration and login work over the intended secure ingress.
+- Protected endpoints enforce authentication, roles and resource ownership.
+- Logs are accessible in CloudWatch without exposing secrets.
+- The exact image/version, smoke-test results, known limitations and
+  cleanup steps are recorded.
 
-If a full Azure deployment cannot be completed safely within the
-deadline, provide a reproducible deployment walkthrough and clearly
-document what was and was not deployed. Do not describe an unverified
-deployment as successful.
+If AWS deployment is blocked by cost, time or account permissions, provide
+a reproducible deployment walkthrough (commands, configuration, networking,
+permissions, migration steps, smoke tests and cleanup) and disclose which
+steps were not executed. A walkthrough is not a verified deployment and
+must never be represented as one.
 
 ------------------------------------------------------------------------
 
@@ -503,7 +525,8 @@ Inactive account behaviour.
 
 **Authorization** - Admin-only operations. - Regular-user
 restrictions. - Book ownership. - Attempts to access another user's
-books.
+books. - Role and owner spoofing via request bodies. - Ownership-scoped
+list and filter endpoints.
 
 **API behaviour** - Pagination boundaries. - Filtering. - Consistent
 error responses. - Appropriate HTTP status codes.
@@ -561,8 +584,9 @@ decisions:
     inefficient query.
 9.  **Containerization:** How the API and database are configured and
     run independently.
-10. **Deployment:** How configuration, migrations, health checks and
-    application logs work in the deployed environment.
+10. **Deployment:** How ECR, ECS/Fargate, RDS, IAM, network access,
+    controlled migrations, health checks and CloudWatch work together;
+    explain costs and alternatives.
 
 The goal is not to add artificial complexity. Each decision should be
 supported by implementation, tests and an explanation.
@@ -622,8 +646,10 @@ been verified.
 -   [ ] Docker image builds.
 -   [ ] Docker Compose starts the local application and database.
 -   [ ] GitHub Actions CI passes.
--   [ ] Azure deployment is verified, or a reproducible deployment
-    walkthrough is documented.
+-   [ ] AWS deployment is verified, or a reproducible deployment
+    walkthrough is documented with unexecuted steps clearly identified.
+-   [ ] Cost estimate, least-privilege access, secure networking and
+    cleanup steps are documented for the AWS target.
 -   [ ] Health checks work.
 -   [ ] Application logs are accessible.
 
@@ -690,12 +716,17 @@ for the January 10 release.
 
 ### 11.6 Advanced cloud work
 
--   Azure Key Vault integration.
--   Managed Identity integration.
--   More complete telemetry using Application Insights.
+-   Advanced secrets rotation and IAM policies beyond v1 requirements.
+-   More complete telemetry, metrics and alarms using CloudWatch.
+-   Infrastructure as Code with Terraform or AWS CDK.
 -   Autoscaling experiments.
 -   Separate staging and production environments.
 -   Advanced deployment rollback strategies.
+
+### 11.7 Advanced authentication
+
+-   Refresh-token persistence, rotation, revocation and associated tests.
+-   Logout backed by token revocation.
 
 Implement these after v1 only when they provide a clear learning or
 portfolio benefit.
@@ -707,7 +738,7 @@ portfolio benefit.
 Codex is used as an interactive engineering mentor and code reviewer. It
 must not act as an autonomous implementation agent.
 
-The repository-level behaviour is defined in `AGENTS.md`. This section
+The repository-level behaviour is defined in the repository’s agent-instructions file (`Agents.md`). This section
 records the project-specific expectations.
 
 ### 12.1 Before a task
@@ -784,7 +815,7 @@ The repository should demonstrate:
 -   Automated testing.
 -   Docker-based local development.
 -   CI through GitHub Actions.
--   A working Azure deployment or reproducible deployment walkthrough.
+-   A working AWS deployment or reproducible deployment walkthrough.
 -   Clear architecture and database documentation.
 -   Honest performance measurements and known limitations.
 
@@ -810,8 +841,8 @@ after inspecting the repository's actual state.
 -   Complete and test Books and Authors CRUD.
 -   Verify relationship and deletion behaviour.
 -   Fix schema/database validation mismatches.
--   Remove hardcoded configuration.
--   Avoid database creation at application import.
+-   Identify hardcoded configuration and startup schema creation; address
+    these as part of Phase 2 if not already corrected.
 -   Update the existing README.
 
 ### Phase 2 --- PostgreSQL and Alembic
@@ -868,17 +899,19 @@ after inspecting the repository's actual state.
 -   Build the Docker image.
 -   Confirm CI fails when a required check fails.
 
-### Phase 7 --- Azure deployment
+### Phase 7 --- AWS deployment
 
--   Check service availability and cost.
--   Provision the minimum required Azure resources.
--   Configure Azure Container Registry.
--   Deploy to Azure Container Apps.
--   Configure Azure Database for PostgreSQL.
--   Configure environment variables and secrets safely.
--   Apply migrations as a controlled step.
--   Verify application health, authentication and database access.
--   Confirm logs are accessible.
+-   Estimate costs and confirm account permissions; configure AWS Budgets.
+-   Define the minimum necessary network, HTTPS ingress and security groups.
+-   Configure Amazon ECR and push a versioned application image.
+-   Configure private Amazon RDS for PostgreSQL.
+-   Configure ECS/Fargate task definition and service, IAM roles, and secrets.
+-   Apply Alembic migrations as a controlled one-off task.
+-   Deploy the API and verify application health, authentication, authorization
+    and encrypted database access.
+-   Confirm CloudWatch logs are accessible.
+-   Document deployment evidence and resource cleanup; use a reproducible
+    walkthrough if a safe deployment is not feasible.
 
 ### Phase 8 --- Release preparation
 
@@ -894,119 +927,88 @@ after inspecting the repository's actual state.
 
 ## 15. Current Progress and Next Task
 
-**Last recorded checkpoint:** December 9, 2026.
+**Last recorded checkpoint:** December 14, 2026.
 
-The following is based on the visible development checkpoint and must be
-verified against the repository before being treated as the complete
-current status.
+### 15.1 Recorded baseline
 
-### 15.1 Observed repository state
+Phase 1 was considered complete under the agreed baseline scope:
 
-The visible repository includes:
+- Python/FastAPI application using SQLAlchemy, Pydantic and SQLite.
+- Authors and Books CRUD operations and one-to-many relationship.
+- Seven tests reported passing for core CRUD, request validation and
+  relationship behaviour.
 
--   FastAPI application (`main.py`).
--   SQLAlchemy models (`models.py`).
--   Database module (`database.py`).
--   Pydantic schemas (`schemas.py`).
--   Pytest test directory.
--   SQLite database file.
--   README.
--   `AGENTS.md`.
--   `docs/PROJECT_PLAN.md`.
+This reflects the recorded checkpoint, not a fresh test run. Codex should
+inspect the actual repository before advising on each new task. Do not
+assume PostgreSQL, migrations, multi-user ownership, authentication or
+AWS deployment have already been implemented.
 
-The existing application has been described as containing:
+Existing Author fields include `id`, `name`, `country`; Book fields include
+`id`, `title`, `pages`, `published_year`, `author_id`. Preserve these
+unless a change is justified, documented and migrated.
 
--   FastAPI application.
--   SQLAlchemy models for Authors and Books.
--   One-to-many Author--Book relationship.
--   Create and Read operations.
--   SQLite database/session management.
+### 15.2 Remaining baseline issues
 
-At the latest visible checkpoint, three author-deletion tests had
-passed. The next test discussed was rejection of a book referencing a
-nonexistent author.
-
-### 15.2 Status must be verified
-
-Do not assume the following are complete without inspecting the
-repository:
-
--   All Books CRUD operations.
--   All Authors CRUD operations.
--   Invalid foreign-key tests.
--   Full test suite.
--   Schema and database constraint alignment.
--   Configuration cleanup.
--   README accuracy.
+Move configuration cleanup, removal of import-time schema creation, and
+PostgreSQL-specific constraint/deletion verification into Phase 2 if
+they remain unresolved. Do not reopen Phase 1 simply to increase test
+count; fix genuine correctness issues when encountered.
 
 ### 15.3 Immediate next task
 
-**Continue stabilizing and testing the existing API before introducing
-PostgreSQL.**
+**Set up local PostgreSQL and verify the `librarycore_dev` database.**
 
-First inspect the current repository and test suite. Confirm exactly
-which CRUD operations and relationship behaviours are implemented and
-tested.
+Acceptance criteria:
 
-Then identify the single highest-priority missing test or correction. Do
-not start PostgreSQL integration until the existing API behaviour is
-understood and the current phase is reviewed.
+- PostgreSQL is installed/running locally and the intended development
+  database exists.
+- Connect successfully using the intended local database role.
+- Execute `SELECT current_database();` and confirm it returns
+  `librarycore_dev`.
+- Do not commit credentials or modify application implementation until
+  this database setup is confirmed.
 
-After Phase 1 is verified, proceed to PostgreSQL and Alembic.
+Codex should review the result before assigning the next task:
+environment-based SQLAlchemy connection configuration. Alembic, user
+ownership migrations, and PostgreSQL integration tests follow in order.
 
 ------------------------------------------------------------------------
 
-## 16. Timeline: December 9 -- January 10
+## 16. Timeline: December 18 -- January 10
 
-The schedule assumes approximately 15--20 focused hours per week
-alongside full-time work. It is an aggressive target. Reassess the
-schedule based on actual progress rather than marking dates complete
-automatically.
+The original December 9 schedule is superseded by this remaining-work
+schedule as of December 18. The January 10 release target and January 15
+job application start remain unchanged. The timeline is aggressive;
+15–20 focused hours per week is a planning assumption, not a guarantee.
 
-  -----------------------------------------------------------------------
-  Period                              Target outcome
-  ----------------------------------- -----------------------------------
-  Dec 9--11                           Stabilize existing CRUD,
-                                      relationships, validation, tests
-                                      and configuration
+| Period | Target outcome |
+|---|---|
+| Dec 9–14 (recorded checkpoint) | Phase 1 baseline CRUD and seven reported passing tests |
+| Dec 18–21 | PostgreSQL setup, environment-based SQLAlchemy configuration, Alembic, Users and book ownership schema |
+| Dec 22–27 | Registration, password hashing, JWT access tokens, RBAC, ownership and critical security tests |
+| Dec 28–30 | Pagination, filtering, error handling, transaction behaviour and justified indexes |
+| Dec 31–Jan 3 | PostgreSQL integration tests, Docker, Docker Compose, GitHub Actions CI |
+| Jan 4–7 | AWS deployment and verification, or reproducible deployment walkthrough if blocked |
+| Jan 8–10 | Regression testing, documentation, architecture diagrams, release verification and v1 tag |
 
-  Dec 12--17                          PostgreSQL, SQLAlchemy
-                                      configuration, Alembic, Users table
-                                      and ownership schema
-
-  Dec 18--24                          Registration, password hashing, JWT
-                                      access tokens, RBAC and ownership
-                                      tests
-
-  Dec 25--28                          Pagination, filtering, error
-                                      handling, transaction behaviour and
-                                      indexes
-
-  Dec 29--Jan 1                       Docker, Docker Compose, PostgreSQL
-                                      integration tests and GitHub
-                                      Actions CI
-
-  Jan 2--6                            Azure Container Registry, Container
-                                      Apps, PostgreSQL deployment and
-                                      verification
-
-  Jan 7--10                           Regression testing, documentation,
-                                      architecture diagrams, final
-                                      verification and v1 release
-  -----------------------------------------------------------------------
+These dates are targets. Keep time for personal commitments and rest rather
+than assuming every holiday is a full workday.
 
 ### 16.1 Schedule adjustment rules
 
--   The dates are targets, not proof of completion.
--   If a phase takes longer, reduce optional scope rather than skipping
-    tests.
--   Do not start Redis or background jobs to compensate for schedule
-    slippage.
--   Keep a short list of known issues and resolve release-blocking
-    issues first.
--   Do not expand the project after the v1 scope is frozen.
--   Keep AZ-900 preparation separate from the project implementation
-    schedule.
+- The dates are targets, not proof of completion.
+- If a phase takes longer, cut optional work before compromising correctness
+  or critical tests. Do not declare v1 complete when required criteria fail.
+- Prefer documented manual AWS deployment to fragile automation; use the
+  walkthrough fallback only when actual deployment cannot be safely verified.
+- Defer optional load testing, advanced indexing experiments and additional
+  cloud services before delaying the core release.
+- Do not start Redis, background jobs, refresh tokens or other post-v1 work
+  to compensate for schedule slippage.
+- Fix release-blocking defects first and record known limitations.
+- Keep AWS Developer Associate exam preparation separate from the critical path.
+- Start job applications on January 15 using verified project achievements even
+  if optional work or an actual live deployment is still outstanding.
 
 ------------------------------------------------------------------------
 
@@ -1023,7 +1025,8 @@ By January 10, aim to have:
 -   Core API tests passing.
 -   Docker-based local setup working.
 -   GitHub Actions CI passing.
--   Azure deployment verified, or a reproducible deployment walkthrough.
+-   AWS deployment verified, or a reproducible deployment walkthrough
+    with unexecuted steps explicitly identified.
 -   README and architecture documentation complete.
 -   Known limitations documented.
 
@@ -1039,12 +1042,26 @@ Reserve this period for:
 
 Do not use this buffer to introduce new v1 features.
 
-### 17.3 Certification
+### 17.3 AWS certification
 
-AZ-900 is a separate career-development objective. Its preparation and
-exam date should be planned around the project workload and the
-available PwC reimbursement/voucher conditions. Do not make the
-LibraryCore release dependent on passing AZ-900.
+AWS Certified Developer – Associate is a separate career-development
+objective. Use the PwC voucher subject to its eligibility and expiry
+conditions; confirm the current exam version and guide before studying.
+
+LibraryCore reinforces hands-on AWS learning through:
+
+- IAM permissions and temporary credentials.
+- ECR container images and ECS/Fargate application deployment.
+- Secrets management, RDS connectivity and application configuration.
+- CI/CD, CloudWatch logs, health checks and troubleshooting.
+
+The project does not cover the entire Developer Associate curriculum.
+Study other exam topics (including serverless and event-driven services)
+separately rather than adding them solely to satisfy the exam.
+
+Certification preparation and the exam must not block the January 10
+LibraryCore v1 target or January 15 job applications. Do not change the
+backend architecture simply to collect AWS services.
 
 ------------------------------------------------------------------------
 
